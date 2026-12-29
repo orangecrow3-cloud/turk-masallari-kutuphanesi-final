@@ -1,0 +1,3253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türk Masalları Kütüphanesi - Etnik Ferman Koleksiyonu</title>
+    <!-- Osmanlı / Etnik Tipografi Fontları -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Faustina:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. TEMA DEĞİŞKENLERİ (GÜNDÜZ & GECE ÇİNİSİ)
+           ========================================================= */
+        :root {
+            --primary-color: #0A192F;       /* Derin Lacivert / Çini Mavisi */
+            --secondary-color: #D4AF37;     /* Antik Altın Sarısı */
+            --accent-color: #008B8B;        /* Turkuaz / Çini Yeşili */
+            --bg-color: #E8F4F4;            /* Açık & Ferah Turkuaz Arka Plan */
+            --surface-color: rgba(255, 255, 255, 0.94);
+            --text-color: #2B2D42;
+            --footer-bg: #0A192F;
+            --footer-text: #EAEAEA;
+            --ink: #2B1B17;
+            --muted-text: #5A5F6D;
+            /* Offline Kalıcılık İçin Yedekli Tipografi */
+            --font-title: 'Cinzel Decorative', 'Cinzel', 'Palatino Linotype', 'Book Antiqua', 'Georgia', serif;
+            --font-body: 'Faustina', 'Georgia', 'Palatino', serif;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #080D1A;
+            --secondary-color: #D4AF37;
+            --accent-color: #00ADB5;
+            --bg-color: #0D1F2D;
+            --surface-color: rgba(21, 28, 42, 0.95);
+            --text-color: #E2E8F0;
+            --footer-bg: #0B1017;
+            --footer-text: #A0AEC0;
+            --ink: #E2E8F0;
+            --muted-text: #94A3B8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* =========================================================
+           2. ÜST BAŞLIK (HEADER) VE KONTROLLER
+           ========================================================= */
+        header {
+            background-color: var(--primary-color);
+            background-image:
+                radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 82% 78%, rgba(0, 139, 139, 0.16) 0%, transparent 50%);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 2.2rem 1rem 1.4rem;
+            border-bottom: 5px solid var(--secondary-color);
+            box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+
+        .top-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto 0.9rem;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid var(--secondary-color);
+            color: #FFFFFF;
+            padding: 0.45rem 0.85rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-weight: 700;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(212, 175, 55, 0.38);
+            transform: translateY(-1px);
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: var(--font-title);
+            font-size: clamp(1.5rem, 4vw, 2.25rem);
+            letter-spacing: 1.5px;
+            color: #FFFFFF;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.35);
+        }
+
+        header p {
+            margin: 0.45rem 0 0;
+            font-size: clamp(0.95rem, 2.2vw, 1.08rem);
+            color: var(--secondary-color);
+            font-style: italic;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 880px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+
+        /* =========================================================
+           3. İSTATİSTİK BARI
+           ========================================================= */
+        .stats-bar {
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.8rem;
+            background: var(--surface-color);
+            border: 1.5px solid var(--secondary-color);
+            border-radius: 8px;
+            padding: 0.9rem 0.9rem 1.05rem;
+            margin-bottom: 1.3rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .stats-progress-track {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 4px;
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .stats-progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+            transition: width 0.35s ease;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-value {
+            font-size: 1.08rem;
+            font-weight: 700;
+            font-family: 'Cinzel', 'Georgia', serif;
+            color: var(--primary-color);
+        }
+
+        [data-theme="dark"] .stat-value {
+            color: var(--secondary-color);
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: var(--muted-text);
+        }
+
+        /* =========================================================
+           4. ANA SEKME NAVİGASYONU (FİNAL ENTEGRASYONU)
+           ========================================================= */
+        .main-nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.9rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .nav-tab-btn {
+            background: var(--surface-color);
+            border: 1.5px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.6rem 1.1rem;
+            border-radius: 8px;
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .nav-tab-btn.active,
+        .nav-tab-btn:hover {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            box-shadow: 0 4px 10px rgba(10, 25, 47, 0.2);
+        }
+
+        [data-theme="dark"] .nav-tab-btn {
+            color: #E2E8F0;
+            border-color: var(--secondary-color);
+        }
+
+        [data-theme="dark"] .nav-tab-btn.active {
+            background: var(--secondary-color);
+            color: #080D1A;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: panelFade 0.25s ease;
+        }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================
+           5. ARAMA, FİLTRE VE TOPLU KONTROLLER
+           ========================================================= */
+        .controls-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.65rem 1.1rem;
+            font-size: 0.96rem;
+            font-family: var(--font-body);
+            border: 2px solid var(--primary-color);
+            border-radius: 30px;
+            outline: none;
+            background-color: var(--surface-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] .search-box input {
+            border-color: var(--secondary-color);
+        }
+
+        .search-box input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.45);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background-color: var(--surface-color);
+            color: var(--text-color);
+            border: 1px solid var(--primary-color);
+            padding: 0.45rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        [data-theme="dark"] .filter-btn {
+            border-color: var(--secondary-color);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+            border-color: var(--secondary-color);
+        }
+
+        [data-theme="dark"] .filter-btn.active,
+        [data-theme="dark"] .filter-btn:hover {
+            background-color: var(--secondary-color);
+            color: #080D1A;
+        }
+
+        .ferman-global-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .action-btn-small {
+            background: rgba(10, 25, 47, 0.08);
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.4rem 0.85rem;
+            border-radius: 6px;
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn-small:hover {
+            background: var(--primary-color);
+            color: #FFFFFF;
+        }
+
+        [data-theme="dark"] .action-btn-small {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 2rem 1rem;
+            background: var(--surface-color);
+            border: 2px dashed var(--secondary-color);
+            border-radius: 8px;
+            font-style: italic;
+            color: var(--muted-text);
+            margin-top: 1rem;
+        }
+
+        /* =========================================================
+           6. FERMAN KARTLARI VE KATEGORİ TEMALARI
+           ========================================================= */
+        .ferman-list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .ferman-card {
+            display: flex;
+            border: 2px solid var(--secondary-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            position: relative;
+            transition: box-shadow 0.3s ease, transform 0.2s ease;
+        }
+
+        .ferman-card:hover {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        /* KELOĞLAN TEMASI (ZÜMRÜT YEŞİLİ) */
+        .ferman-card[data-category="keloglan"] { border-color: #2e8b57; }
+        .ferman-card[data-category="keloglan"] .ferman-wood-roll-left,
+        .ferman-card[data-category="keloglan"] .ferman-wood-roll-right {
+            background: linear-gradient(180deg, #1b5233, #2e8b57, #1b5233);
+        }
+        .ferman-card[data-category="keloglan"] .ferman-header { background: #e8f5e9; }
+        .ferman-card[data-category="keloglan"] .ferman-body { background-color: #f0fdf4; }
+        .ferman-card[data-category="keloglan"] .ferman-title-group h3 { color: #1b5233; }
+        .ferman-card[data-category="keloglan"] .badge { background: #c8e6c9; color: #1b5233; }
+        .ferman-card[data-category="keloglan"] .seal-btn { background: #2e8b57; border-color: #1b5233; }
+        .ferman-card[data-category="keloglan"] .siluet-muhur-btn { background: #1b5233; }
+
+        [data-theme="dark"] .ferman-card[data-category="keloglan"] .ferman-header { background: #142a1e; }
+        [data-theme="dark"] .ferman-card[data-category="keloglan"] .ferman-title-group h3 { color: #86efac; }
+        [data-theme="dark"] .ferman-card[data-category="keloglan"] .badge { background: #1b4332; color: #d8f3dc; }
+
+        /* HALK HİKAYELERİ TEMASI (YAKUT KIRMIZISI) */
+        .ferman-card[data-category="halk"] { border-color: #8b0000; }
+        .ferman-card[data-category="halk"] .ferman-wood-roll-left,
+        .ferman-card[data-category="halk"] .ferman-wood-roll-right {
+            background: linear-gradient(180deg, #4a0000, #8b0000, #4a0000);
+        }
+        .ferman-card[data-category="halk"] .ferman-header { background: #ffebee; }
+        .ferman-card[data-category="halk"] .ferman-body { background-color: #fff5f5; }
+        .ferman-card[data-category="halk"] .ferman-title-group h3 { color: #5c0000; }
+        .ferman-card[data-category="halk"] .badge { background: #ffcdd2; color: #5c0000; }
+        .ferman-card[data-category="halk"] .seal-btn { background: #8b0000; border-color: #4a0000; }
+        .ferman-card[data-category="halk"] .siluet-muhur-btn { background: #5c0000; }
+
+        [data-theme="dark"] .ferman-card[data-category="halk"] .ferman-header { background: #2d1417; }
+        [data-theme="dark"] .ferman-card[data-category="halk"] .ferman-title-group h3 { color: #fca5a5; }
+        [data-theme="dark"] .ferman-card[data-category="halk"] .badge { background: #5c161c; color: #ffe4e6; }
+
+        /* SİHİRLİ MASALLAR TEMASI (TURKUAZ / ÇİNİ MAVİSİ) */
+        .ferman-card[data-category="diger"] { border-color: #008b8b; }
+        .ferman-card[data-category="diger"] .ferman-wood-roll-left,
+        .ferman-card[data-category="diger"] .ferman-wood-roll-right {
+            background: linear-gradient(180deg, #004d4d, #008b8b, #004d4d);
+        }
+        .ferman-card[data-category="diger"] .ferman-header { background: #e0f2f1; }
+        .ferman-card[data-category="diger"] .ferman-body { background-color: #f0fdfa; }
+        .ferman-card[data-category="diger"] .ferman-title-group h3 { color: #004d4d; }
+        .ferman-card[data-category="diger"] .badge { background: #b2dfdb; color: #004d4d; }
+        .ferman-card[data-category="diger"] .seal-btn { background: #008b8b; border-color: #004d4d; }
+        .ferman-card[data-category="diger"] .siluet-muhur-btn { background: #004d4d; }
+
+        [data-theme="dark"] .ferman-card[data-category="diger"] .ferman-header { background: #102a2e; }
+        [data-theme="dark"] .ferman-card[data-category="diger"] .ferman-title-group h3 { color: #5eead4; }
+        [data-theme="dark"] .ferman-card[data-category="diger"] .badge { background: #134e4a; color: #ccfbf1; }
+
+        [data-theme="dark"] .ferman-card .ferman-body {
+            background-color: #151C2A !important;
+        }
+
+        /* Ahşap Rulo Çubukları */
+        .ferman-wood-roll-left,
+        .ferman-wood-roll-right {
+            width: 14px;
+            flex-shrink: 0;
+        }
+
+        .ferman-inner {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ferman-header {
+            padding: 0.9rem 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            user-select: none;
+            transition: filter 0.2s ease;
+        }
+
+        .ferman-header:hover {
+            filter: brightness(0.97);
+        }
+
+        .ferman-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .ferman-title-group h3 {
+            margin: 0;
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-size: 1.03rem;
+        }
+
+        .badge {
+            font-size: 0.72rem;
+            padding: 3px 9px;
+            border-radius: 12px;
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-weight: 700;
+        }
+
+        /* =========================================================
+           7. SOL KÖŞE TIKLANABİLİR SİLÜET MÜHRÜ (SVG)
+           ========================================================= */
+        .siluet-muhur-btn {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            padding: 6px;
+            border-radius: 50%;
+            border: 2px solid var(--secondary-color);
+            color: #F8E5A0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .siluet-muhur-btn svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+            pointer-events: none;
+        }
+
+        .siluet-muhur-btn::after {
+            content: "Analiz";
+            position: absolute;
+            z-index: 2;
+            bottom: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary-color);
+            color: #0A192F;
+            font-family: 'Cinzel', serif;
+            font-size: 0.5rem;
+            font-weight: 700;
+            padding: 1px 4px;
+            border-radius: 6px;
+            line-height: 1.1;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .siluet-muhur-btn.has-png,
+        .modal-silhouette-badge.has-png,
+        .nlp-cat-icon.has-png {
+            padding: 0;
+            background: #FFFDF7 !important;
+        }
+
+        .muhur-png {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 3px;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+
+        .has-png > .muhur-png {
+            opacity: 1;
+        }
+
+        .siluet-muhur-btn:hover,
+        .siluet-muhur-btn:focus-visible {
+            transform: scale(1.1);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.9);
+            outline: none;
+        }
+
+        .seal-btn {
+            color: #FFFFFF;
+            border: 1px solid transparent;
+            padding: 0.45rem 0.95rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+            transition: transform 0.2s ease;
+        }
+
+        .seal-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        /* FERMAN İÇERİĞİ */
+        .ferman-body {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.55s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease, padding 0.35s ease;
+            padding: 0 1.2rem;
+        }
+
+        .ferman-card.open .ferman-body {
+            max-height: 1800px;
+            opacity: 1;
+            padding: 1.2rem;
+            border-top: 1px dashed var(--secondary-color);
+        }
+
+        .preview-note {
+            font-style: italic;
+            font-size: 0.92rem;
+            color: var(--muted-text);
+            margin-bottom: 0.8rem;
+            padding-left: 0.6rem;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        .masal-full-text {
+            font-size: 1rem;
+            line-height: 1.72;
+            color: var(--ink);
+            white-space: pre-line;
+            text-align: justify;
+            margin-bottom: 1rem;
+        }
+
+        .masal-quote {
+            font-style: italic;
+            color: #8b5a2b;
+            font-weight: 700;
+        }
+
+        [data-theme="dark"] .masal-quote {
+            color: #e6c665;
+        }
+
+        .source-box {
+            font-size: 0.84rem;
+            background: rgba(0, 0, 0, 0.04);
+            padding: 0.45rem 0.8rem;
+            border-radius: 6px;
+            margin-bottom: 0.85rem;
+            color: var(--text-color);
+            font-style: italic;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        [data-theme="dark"] .source-box {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .ferman-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(128, 128, 128, 0.2);
+            padding-top: 0.7rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .utility-btns {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .read-toggle-btn,
+        .util-btn {
+            background: rgba(10, 25, 47, 0.08);
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .util-btn:hover {
+            background: var(--primary-color);
+            color: #FFFFFF;
+        }
+
+        [data-theme="dark"] .read-toggle-btn,
+        [data-theme="dark"] .util-btn {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .read-toggle-btn.is-read {
+            background: #2e8b57;
+            color: #FFFFFF;
+            border-color: #2e8b57;
+        }
+
+        /* =========================================================
+           8. SİLÜET ANALİZ PENCERESİ (MODAL)
+           ========================================================= */
+        .siluet-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 25, 47, 0.7);
+            backdrop-filter: blur(3px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .siluet-modal-overlay.show {
+            display: flex;
+        }
+
+        .siluet-modal-box {
+            width: 100%;
+            max-width: 540px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #FFFDF7;
+            border: 2px solid var(--secondary-color);
+            border-radius: 10px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+            color: var(--ink);
+            animation: modalPop 0.22s ease;
+        }
+
+        [data-theme="dark"] .siluet-modal-box {
+            background: #151C2A;
+            color: #E2E8F0;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .siluet-modal-header {
+            background: var(--primary-color);
+            color: #FFFFFF;
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .modal-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .modal-silhouette-badge {
+            position: relative;
+            overflow: hidden;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 2px solid var(--secondary-color);
+            background: rgba(212, 175, 55, 0.16);
+            color: var(--secondary-color);
+            padding: 7px;
+            flex-shrink: 0;
+        }
+
+        .modal-silhouette-badge svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+
+        .siluet-modal-header h4 {
+            margin: 0;
+            font-family: 'Cinzel', 'Georgia', serif;
+            color: var(--secondary-color);
+            font-size: 1.05rem;
+        }
+
+        .modal-close-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid var(--secondary-color);
+            color: #FFFFFF;
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            font-size: 1.35rem;
+            cursor: pointer;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .modal-close-btn:hover {
+            background: rgba(212, 175, 55, 0.35);
+        }
+
+        .siluet-modal-body {
+            padding: 1.2rem;
+        }
+
+        .modal-stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .modal-stat-card {
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--secondary-color);
+            border-radius: 8px;
+            padding: 0.65rem;
+            text-align: center;
+        }
+
+        .modal-stat-card span {
+            font-size: 0.76rem;
+            color: var(--muted-text);
+            display: block;
+        }
+
+        .modal-stat-card strong {
+            display: block;
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-top: 0.15rem;
+        }
+
+        [data-theme="dark"] .modal-stat-card strong {
+            color: var(--secondary-color);
+        }
+
+        .modal-section-title {
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            margin: 0.9rem 0 0.55rem;
+            border-bottom: 1px dashed var(--secondary-color);
+            padding-bottom: 0.25rem;
+        }
+
+        [data-theme="dark"] .modal-section-title {
+            color: var(--secondary-color);
+        }
+
+        .bar-row {
+            margin-bottom: 0.6rem;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .bar-track {
+            width: 100%;
+            height: 11px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        [data-theme="dark"] .bar-track {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 6px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transition: width 0.35s ease;
+        }
+
+        .bar-fill.keloglan { background: linear-gradient(90deg, #1b5233, #2e8b57); }
+        .bar-fill.halk { background: linear-gradient(90deg, #4a0000, #a51c1c); }
+        .bar-fill.diger { background: linear-gradient(90deg, #004d4d, #008b8b); }
+
+        /* =========================================================
+           9. METİN ANALİZİ & WIKIPEDIA API PANELLERİ
+           ========================================================= */
+        .info-panel-card {
+            background: var(--surface-color);
+            border: 2px solid var(--secondary-color);
+            border-radius: 8px;
+            padding: 1.4rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .info-panel-card h2 {
+            margin-top: 0;
+            font-family: 'Cinzel', 'Georgia', serif;
+            color: var(--primary-color);
+            font-size: 1.25rem;
+            border-bottom: 1px dashed var(--secondary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        [data-theme="dark"] .info-panel-card h2 {
+            color: var(--secondary-color);
+        }
+
+        .nlp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .nlp-cat-card {
+            border: 2px solid var(--secondary-color);
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            background: #FFFDF7;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        [data-theme="dark"] .nlp-cat-card {
+            background: #1B2430;
+        }
+
+        .nlp-cat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+        }
+
+        .nlp-cat-header {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .nlp-cat-icon {
+            position: relative;
+            overflow: hidden;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid var(--secondary-color);
+            padding: 6px;
+            flex-shrink: 0;
+            color: #F8E5A0;
+        }
+
+        .nlp-cat-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+        }
+
+        .nlp-cat-card h3 {
+            margin: 0;
+            font-family: 'Cinzel', serif;
+            font-size: 0.98rem;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.5rem;
+        }
+
+        .word-chip {
+            padding: 3px 9px;
+            border-radius: 14px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--secondary-color);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .api-search-row {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin: 0.9rem 0;
+        }
+
+        .api-search-row input {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.6rem 1rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            background: #FFFFFF;
+            color: #2B2D42;
+        }
+
+        [data-theme="dark"] .api-search-row input {
+            background: #0D1F2D;
+            color: #E2E8F0;
+            border-color: var(--secondary-color);
+        }
+
+        .preset-tag-btn {
+            background: var(--primary-color);
+            color: #FFFFFF;
+            border: 1px solid var(--secondary-color);
+            padding: 0.45rem 0.9rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin: 0.2rem 0.2rem 0.2rem 0;
+            transition: background 0.2s ease;
+        }
+
+        .preset-tag-btn:hover {
+            background: var(--accent-color);
+        }
+
+        .wiki-result-box {
+            margin-top: 1rem;
+            padding: 1.1rem;
+            border-left: 4px solid var(--secondary-color);
+            background: rgba(0, 139, 139, 0.08);
+            border-radius: 8px;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .wiki-thumb {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid var(--secondary-color);
+            display: none;
+            flex-shrink: 0;
+        }
+
+        .wiki-text-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .wiki-link-btn {
+            display: inline-block;
+            margin-top: 0.65rem;
+            padding: 0.4rem 0.85rem;
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+            border-radius: 6px;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        /* =========================================================
+           9.5. İNTERAKTİF SİLÜET SAHNESİ, SÜTUNSAL GRAFİK & KÖŞE API
+           ========================================================= */
+        .morph-selector-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.55rem;
+            margin: 1rem 0 0.85rem;
+        }
+
+        .morph-select-btn {
+            background: var(--surface-color);
+            color: var(--text-color);
+            border: 1.5px solid var(--secondary-color);
+            padding: 0.45rem 0.95rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .morph-select-btn.active[data-cat="keloglan"],
+        .morph-select-btn[data-cat="keloglan"]:hover {
+            background: #1b5233;
+            color: #f0fdf4;
+            border-color: var(--secondary-color);
+        }
+
+        .morph-select-btn.active[data-cat="diger"],
+        .morph-select-btn[data-cat="diger"]:hover {
+            background: #004d4d;
+            color: #f0fdfa;
+            border-color: var(--secondary-color);
+        }
+
+        .morph-select-btn.active[data-cat="halk"],
+        .morph-select-btn[data-cat="halk"]:hover {
+            background: #5c0000;
+            color: #fff5f5;
+            border-color: var(--secondary-color);
+        }
+
+        .morph-stage {
+            position: relative;
+            width: 100%;
+            min-height: 310px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 10px;
+            background:
+                radial-gradient(circle at center, rgba(212, 175, 55, 0.14) 0%, rgba(10, 25, 47, 0.04) 68%, transparent 100%),
+                #FFFDF7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2rem 1rem 2.3rem;
+            cursor: pointer;
+            overflow: hidden;
+            user-select: none;
+            transition: box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.3s ease;
+        }
+
+        .morph-stage.modal-stage {
+            min-height: 255px;
+            margin-bottom: 0.9rem;
+            padding: 1rem 0.75rem 2.1rem;
+        }
+
+        [data-theme="dark"] .morph-stage {
+            background:
+                radial-gradient(circle at center, rgba(212, 175, 55, 0.16) 0%, rgba(0, 173, 181, 0.05) 68%, transparent 100%),
+                #0D1F2D;
+        }
+
+        .morph-stage:hover,
+        .morph-stage:focus-visible {
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.45), 0 8px 20px rgba(10, 25, 47, 0.15);
+            outline: none;
+        }
+
+        .morph-stage[data-cat="keloglan"] { border-color: #2e8b57; }
+        .morph-stage[data-cat="diger"] { border-color: #008b8b; }
+        .morph-stage[data-cat="halk"] { border-color: #8b0000; }
+
+        /* Birebir hizalı 1000x800 (5:4) Görsel 1 <-> Görsel 2 geçiş çerçevesi */
+        .morph-pair-frame {
+            display: none;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 5 / 4;
+            border-radius: 8px;
+            border: 1.5px solid var(--secondary-color);
+            background: #FFFDF7;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(10, 25, 47, 0.12);
+        }
+
+        .morph-stage.modal-stage .morph-pair-frame {
+            max-width: 400px;
+        }
+
+        [data-theme="dark"] .morph-pair-frame {
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.22);
+        }
+
+        .morph-stage.has-figur-img,
+        .morph-stage.has-cloud-img {
+            min-height: auto;
+            padding: 1rem 1rem 2.8rem;
+        }
+
+        .morph-stage.modal-stage.has-figur-img,
+        .morph-stage.modal-stage.has-cloud-img {
+            min-height: auto;
+            padding: 0.85rem 0.85rem 2.65rem;
+        }
+
+        .morph-stage.has-figur-img .morph-pair-frame,
+        .morph-stage.has-cloud-img .morph-pair-frame {
+            display: block;
+        }
+
+        .morph-stage.has-figur-img .morph-figure-layer,
+        .morph-stage.has-cloud-img .morph-figure-layer {
+            display: none;
+        }
+
+        .morph-stage.has-cloud-img .cloud-orbit-layer {
+            display: none !important;
+        }
+
+        .morph-png-figur,
+        .morph-png-bulut {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .morph-png-figur {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 2;
+        }
+
+        .morph-png-bulut {
+            opacity: 0;
+            transform: scale(1.015);
+            z-index: 3;
+        }
+
+        .morph-stage.revealed.has-cloud-img .morph-png-figur {
+            opacity: 0;
+            transform: scale(0.985);
+        }
+
+        .morph-stage.revealed.has-cloud-img .morph-png-bulut {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .morph-stage.revealed:not(.has-cloud-img) .morph-png-figur {
+            opacity: 0.22;
+        }
+
+        /* Merkez Kapalı Silüet Katmanı (PNG bulunamadığında yedek SVG) */
+        .morph-figure-layer {
+            position: relative;
+            z-index: 2;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(10, 25, 47, 0.06);
+            border: 2px dashed rgba(212, 175, 55, 0.65);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, filter 0.35s ease;
+        }
+
+        .morph-stage.modal-stage .morph-figure-layer {
+            width: 118px;
+            height: 118px;
+        }
+
+        .morph-stage.revealed .morph-figure-layer {
+            transform: scale(0.84);
+            opacity: 0.24;
+            filter: blur(0.6px);
+        }
+
+        .morph-svg-fallback {
+            width: 78%;
+            height: 78%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0A192F;
+            transition: color 0.3s ease;
+        }
+
+        .morph-stage[data-cat="keloglan"] .morph-svg-fallback { color: #163d26; }
+        .morph-stage[data-cat="diger"] .morph-svg-fallback { color: #003e3e; }
+        .morph-stage[data-cat="halk"] .morph-svg-fallback { color: #470000; }
+
+        [data-theme="dark"] .morph-stage[data-cat="keloglan"] .morph-svg-fallback { color: #86efac; }
+        [data-theme="dark"] .morph-stage[data-cat="diger"] .morph-svg-fallback { color: #5eead4; }
+        [data-theme="dark"] .morph-stage[data-cat="halk"] .morph-svg-fallback { color: #fca5a5; }
+
+        .morph-svg-fallback svg {
+            width: 100%;
+            height: 100%;
+            fill: currentColor;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.18));
+        }
+
+        /* Silüetin Etrafında Açılan Kelime Bulutu */
+        .cloud-orbit-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .morph-stage.has-cloud-img .cloud-orbit-layer {
+            display: none;
+        }
+
+        .orbit-word {
+            position: absolute;
+            left: 50%;
+            top: 46%;
+            transform: translate(-50%, -50%) scale(0.25);
+            opacity: 0;
+            padding: 0.25rem 0.62rem;
+            border-radius: 18px;
+            border: 1.5px solid var(--secondary-color);
+            background: rgba(255, 253, 247, 0.96);
+            color: var(--primary-color);
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+            transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.38s ease;
+        }
+
+        [data-theme="dark"] .orbit-word {
+            background: rgba(21, 28, 42, 0.95);
+            color: #F8E5A0;
+        }
+
+        .morph-stage[data-cat="keloglan"] .orbit-word { border-color: #2e8b57; }
+        .morph-stage[data-cat="diger"] .orbit-word { border-color: #008b8b; }
+        .morph-stage[data-cat="halk"] .orbit-word { border-color: #8b0000; }
+
+        .morph-stage.revealed .orbit-word {
+            left: var(--tx);
+            top: var(--ty);
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .orbit-word small {
+            font-family: var(--font-body);
+            font-weight: 700;
+            opacity: 0.78;
+            margin-left: 3px;
+        }
+
+        .morph-hint-pill {
+            position: absolute;
+            bottom: 0.55rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+            border-radius: 20px;
+            padding: 0.25rem 0.85rem;
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Dikey Sütunsal Grafik (Column Chart) */
+        .vertical-chart-wrap {
+            margin-top: 1rem;
+            padding: 1rem 0.75rem 0.65rem;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.55);
+            overflow-x: auto;
+        }
+
+        [data-theme="dark"] .vertical-chart-wrap {
+            background: rgba(13, 31, 45, 0.55);
+        }
+
+        .vertical-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 0.55rem;
+            height: 185px;
+            min-width: 100%;
+            padding-top: 1.4rem;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .vertical-chart.compact {
+            height: 145px;
+        }
+
+        .v-col {
+            flex: 1;
+            min-width: 56px;
+            max-width: 92px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.25rem;
+        }
+
+        .v-col-count {
+            font-size: 0.78rem;
+            font-weight: 700;
+            font-family: 'Cinzel', 'Georgia', serif;
+            color: var(--primary-color);
+        }
+
+        [data-theme="dark"] .v-col-count {
+            color: var(--secondary-color);
+        }
+
+        .v-col-bar {
+            width: 72%;
+            max-width: 44px;
+            flex-shrink: 0;
+            min-height: 4px;
+            border-radius: 6px 6px 0 0;
+            border: 1px solid var(--secondary-color);
+            border-bottom: none;
+            background: linear-gradient(180deg, var(--accent-color), var(--primary-color));
+            box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.08);
+            transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+        }
+
+        .v-col:hover .v-col-bar {
+            filter: brightness(1.12);
+        }
+
+        .v-col-bar.keloglan { background: linear-gradient(180deg, #3da369, #1b5233); }
+        .v-col-bar.diger { background: linear-gradient(180deg, #00b0b0, #004d4d); }
+        .v-col-bar.halk { background: linear-gradient(180deg, #c62828, #5c0000); }
+
+        .v-col-labels {
+            display: flex;
+            justify-content: space-around;
+            gap: 0.55rem;
+            margin-top: 0.45rem;
+            min-width: 100%;
+        }
+
+        .v-col-label {
+            flex: 1;
+            min-width: 56px;
+            max-width: 92px;
+            text-align: center;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--text-color);
+            line-height: 1.25;
+            word-break: break-word;
+        }
+
+        .chart-title {
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-size: 1rem;
+            margin: 1.1rem 0 0.25rem;
+            color: var(--primary-color);
+        }
+
+        [data-theme="dark"] .chart-title { color: var(--secondary-color); }
+
+        /* Kategori renginde yazılar (gece modunda açık tonları) */
+        .cat-text[data-cat="keloglan"] { color: #1b5233; }
+        .cat-text[data-cat="diger"] { color: #004d4d; }
+        .cat-text[data-cat="halk"] { color: #8b0000; }
+        [data-theme="dark"] .cat-text[data-cat="keloglan"] { color: #86efac; }
+        [data-theme="dark"] .cat-text[data-cat="diger"] { color: #5eead4; }
+        [data-theme="dark"] .cat-text[data-cat="halk"] { color: #fca5a5; }
+
+        /* Grafik yorumları */
+        .chart-insight {
+            margin: 0.85rem 0 0;
+            padding: 0.7rem 0.95rem;
+            border-left: 3px solid var(--secondary-color);
+            border-radius: 6px;
+            background: rgba(212, 175, 55, 0.12);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Kaynakça Köşesi & Satır İçi Wikipedia API Kutusu */
+        .source-box-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.84rem;
+            background: rgba(0, 0, 0, 0.04);
+            padding: 0.55rem 0.8rem;
+            border-radius: 6px;
+            margin-bottom: 0.65rem;
+            color: var(--text-color);
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        [data-theme="dark"] .source-box-wrap {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .source-text {
+            font-style: italic;
+            flex: 1;
+            min-width: 210px;
+        }
+
+        .source-api-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .wiki-inline-btn {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+            padding: 0.32rem 0.68rem;
+            border-radius: 16px;
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .wiki-inline-btn:hover {
+            background: var(--accent-color);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        .wiki-inline-btn.secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        [data-theme="dark"] .wiki-inline-btn.secondary {
+            color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .wiki-inline-btn.secondary:hover {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+        }
+
+        .inline-wiki-drawer {
+            display: none;
+            margin-bottom: 0.85rem;
+            padding: 0.85rem;
+            border: 1.5px solid var(--secondary-color);
+            border-radius: 8px;
+            background: rgba(0, 139, 139, 0.08);
+            animation: panelFade 0.22s ease;
+        }
+
+        .inline-wiki-drawer.open {
+            display: block;
+        }
+
+        .inline-wiki-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .inline-wiki-head strong {
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-size: 0.92rem;
+            color: var(--primary-color);
+        }
+
+        [data-theme="dark"] .inline-wiki-head strong {
+            color: var(--secondary-color);
+        }
+
+        .inline-wiki-close {
+            background: transparent;
+            border: 1px solid var(--secondary-color);
+            color: var(--text-color);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            font-size: 1rem;
+            line-height: 1;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .inline-wiki-close:hover {
+            background: rgba(212, 175, 55, 0.25);
+        }
+
+        .inline-wiki-body {
+            display: flex;
+            gap: 0.85rem;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .inline-wiki-body img {
+            width: 78px;
+            height: 78px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1.5px solid var(--secondary-color);
+            flex-shrink: 0;
+        }
+
+        .inline-wiki-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            align-items: center;
+            margin-top: 0.65rem;
+        }
+
+        .api-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .api-top-row h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Google Colab Matplotlib & Pandas Grafik Kartları */
+        .colab-charts-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.15rem;
+            margin-top: 0.9rem;
+        }
+
+        .colab-chart-card {
+            margin: 0;
+            padding: 0.85rem;
+            background: #FFFDF7;
+            border: 1.5px solid var(--secondary-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(10, 25, 47, 0.08);
+        }
+
+        [data-theme="dark"] .colab-chart-card {
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.18);
+        }
+
+        .colab-chart-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .colab-chart-card figcaption {
+            margin-top: 0.6rem;
+            padding-top: 0.45rem;
+            border-top: 1px dashed rgba(212, 175, 55, 0.6);
+            font-size: 0.86rem;
+            color: #2B1B17;
+            text-align: center;
+        }
+
+        .colab-chart-card figcaption .chart-insight {
+            text-align: left;
+            margin-top: 0.5rem;
+        }
+
+        #colabChartsSection {
+            display: none;
+        }
+
+        /* Sayfa Başına Dön Butonu */
+        .scroll-top-btn {
+            position: fixed;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid var(--secondary-color);
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
+            z-index: 900;
+        }
+
+        .scroll-top-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .scroll-top-btn:hover {
+            background: var(--accent-color);
+            color: #FFFFFF;
+        }
+
+        /* Mobil Uyum: Silüet etrafındaki kelimeler taşmadan sıralansın */
+        @media (max-width: 560px) {
+            .morph-stage {
+                min-height: 260px;
+                padding: 1rem 0.6rem 2.5rem;
+            }
+            .morph-stage.has-figur-img,
+            .morph-stage.has-cloud-img {
+                min-height: auto;
+                padding: 0.7rem 0.6rem 2.6rem;
+            }
+            .morph-stage.revealed:not(.has-cloud-img) .morph-figure-layer {
+                margin-bottom: 0.6rem;
+                opacity: 0.35;
+                transform: scale(0.75);
+            }
+            .morph-stage.revealed:not(.has-cloud-img) .cloud-orbit-layer {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.35rem;
+                position: static;
+                margin-top: 0.4rem;
+            }
+            .morph-stage:not(.revealed) .cloud-orbit-layer {
+                display: none;
+            }
+            .orbit-word {
+                position: static;
+                transform: none !important;
+                opacity: 1 !important;
+                font-size: 0.76rem !important;
+            }
+        }
+
+        /* =========================================================
+           10. ALT BİLGİ (FOOTER) VE MOBİL UYUMLULUK
+           ========================================================= */
+        footer {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            margin-top: 2.5rem;
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            font-size: 0.9rem;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .footer-heritage-note {
+            font-size: 0.82rem;
+            color: var(--secondary-color);
+            margin-top: 0.35rem;
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            .top-controls {
+                justify-content: center;
+            }
+            .ferman-header {
+                flex-wrap: wrap;
+            }
+            .seal-btn {
+                margin-left: auto;
+            }
+            .ferman-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* YAZDIRMA (PRINT) ÖZEL KURALI */
+        @media print {
+            header, .top-controls, .stats-bar, .main-nav-tabs, .controls-section,
+            .ferman-global-actions, footer, .ferman-actions, .seal-btn, .siluet-muhur-btn,
+            .siluet-modal-overlay, .inline-wiki-drawer, .scroll-top-btn {
+                display: none !important;
+            }
+            body {
+                background: #FFFFFF !important;
+                color: #000000 !important;
+            }
+            .ferman-card {
+                border: none !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+            .ferman-wood-roll-left,
+            .ferman-wood-roll-right {
+                display: none !important;
+            }
+            .ferman-card:not(.open) {
+                display: none !important;
+            }
+            .ferman-body {
+                max-height: none !important;
+                opacity: 1 !important;
+                padding: 0.5rem 0 !important;
+                border-top: 1px solid #999 !important;
+            }
+            .masal-full-text {
+                color: #000000 !important;
+            }
+            .tab-panel {
+                display: none !important;
+            }
+            #tab-fermanlar {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <header>
+        <div class="top-controls">
+            <button type="button" class="icon-btn" onclick="openRandomFerman()">🎲 Rastgele Aç</button>
+            <button type="button" class="icon-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 Gece Çinisi</button>
+        </div>
+        <h1>Türk Masalları Kütüphanesi</h1>
+        <p>Geleneksel Halk Anlatıları ve Masalları</p>
+    </header>
+
+    <main class="container">
+
+        <!-- İSTATİSTİK BARI -->
+        <section class="stats-bar" aria-label="Koleksiyon İstatistikleri">
+            <div class="stat-item">
+                <span class="stat-value">📚 8 Masal</span>
+                <span class="stat-label">Toplam Masal</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="readTalesCount">📖 0 / 8</span>
+                <span class="stat-label">Okunan Masal</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">🎭 3 Kategori</span>
+                <span class="stat-label">Halk Anlatısı Türü</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="totalWordStat">📝 —</span>
+                <span class="stat-label">Toplam Kelime</span>
+            </div>
+            <div class="stats-progress-track" aria-hidden="true">
+                <div class="stats-progress-fill" id="readProgressFill"></div>
+            </div>
+        </section>
+
+        <!-- ANA SEKME NAVİGASYONU -->
+        <nav class="main-nav-tabs" aria-label="Bölüm Seçimi">
+            <button type="button" class="nav-tab-btn active" onclick="switchTab('fermanlar', this)">📜 Masal Fermanları (8)</button>
+            <button type="button" class="nav-tab-btn" onclick="switchTab('analiz', this)">📊 Metin Analizi &amp; Figürler</button>
+            <button type="button" class="nav-tab-btn" onclick="switchTab('api', this)">🌐 Folklor Ansiklopedisi</button>
+        </nav>
+
+        <!-- SEKME 1: MASAL FERMANLARI -->
+        <section id="tab-fermanlar" class="tab-panel active">
+
+            <!-- ARAMA VE FİLTRE -->
+            <div class="controls-section">
+                <div class="search-box">
+                    <input type="text" id="searchInput" aria-label="Masallarda arama yapın" placeholder="Masallarda arama yapın (Örn: Keloğlan, Yılan...)" oninput="applyFilters()">
+                </div>
+
+                <div class="filter-buttons">
+                    <button type="button" class="filter-btn active" data-filter="all" onclick="filterByCategory('all', this)">Tümü</button>
+                    <button type="button" class="filter-btn" data-filter="keloglan" onclick="filterByCategory('keloglan', this)">Keloğlan Masalları</button>
+                    <button type="button" class="filter-btn" data-filter="halk" onclick="filterByCategory('halk', this)">Halk Hikayeleri &amp; Efsaneler</button>
+                    <button type="button" class="filter-btn" data-filter="diger" onclick="filterByCategory('diger', this)">Sihirli Masallar</button>
+                </div>
+            </div>
+
+            <!-- TOPLU AÇ / KAPAT BUTONLARI -->
+            <div class="ferman-global-actions">
+                <button type="button" class="action-btn-small" onclick="openAllFermans()">📜 Hepsini Aç</button>
+                <button type="button" class="action-btn-small" onclick="closeAllFermans()">📁 Hepsini Kapat</button>
+            </div>
+
+            <!-- SONUÇ BULUNAMADI UYARISI -->
+            <div class="no-results" id="noResultsMsg">
+                📜 Aradığınız kritere uygun ferman kütüphanemizde bulunamadı. Lütfen başka bir kelime deneyin.
+            </div>
+
+            <!-- 8 MASAL FERMANI -->
+            <div class="ferman-list-container" id="fermanGrid">
+
+                <!-- 1. MASAL -->
+                <article class="ferman-card" data-id="1" data-title="Keloğlan ile Padişahın Kızı" data-category="keloglan">
+                    <div class="ferman-wood-roll-left"></div>
+                    <div class="ferman-inner">
+                        <div class="ferman-header" onclick="toggleFerman(this)">
+                            <div class="ferman-title-group">
+                                <button type="button" class="siluet-muhur-btn" title="Bu masalın silüet ve kelime analizini aç" aria-label="Keloğlan ile Padişahın Kızı silüet analizini aç" onclick="openSiluetModal(event, '1')">
+                                    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="19" r="10"/><path d="M16 54c0-10 7-18 16-18s16 8 16 18H16z"/><path d="M22 14c3-5 17-5 20 0l-2 4c-5-2-11-2-16 0l-2-4z" opacity="0.75"/></svg>
+                                </button>
+                                <h3>I. Keloğlan ile Padişahın Kızı</h3>
+                                <span class="badge">Keloğlan Masalları</span>
+                            </div>
+                            <button type="button" class="seal-btn">📜 Masalı Oku</button>
+                        </div>
+                        <div class="ferman-body">
+                            <div class="preview-note">Önsöz: Zeka ve saf kalbin saray bulmacalarıyla imtihanı...</div>
+                            <div class="masal-full-text">Uzak bir diyarda anacığıyla kıt kanaat geçinen Keloğlan, padişahın fermanını duyar: <span class="masal-quote">"Kızımın sorduğu üç çetin bilmeceyi bilen kişi hem prensesle evlenecek hem de ülkeye ortak olacaktır."</span> Dünyanın dört bir yanından gelen vezirler ve bilginler sorulan çetin bilmeceler karşısında çaresiz kalır.
+
+Heybesine birkaç kuru ekmek koyup sarayın yolunu tutan Keloğlan, hazırcevaplığı ve duru zekası sayesinde tüm bilmeceleri birer birer çözer. Padişah sözünü tutar, sarayda kırk gün kırk gece düğün kurulur ve Keloğlan ülkenin sevgisini kazanır.</div>
+                            <div class="source-box-wrap">
+                                <div class="source-text">📖 Kaynakça: Tahir Alangu, Billur Köşk Masalları (Türk Halk Masalları Derlemesi)</div>
+                                <div class="source-api-actions">
+                                    <button type="button" class="wiki-inline-btn" onclick="openInlineWiki(event, this, 'Keloğlan', '1')">🌐 Devamı &amp; Wikipedia</button>
+                                    <button type="button" class="wiki-inline-btn secondary" onclick="openInlineWiki(event, this, 'Tahir Alangu', '1')">👤 Tahir Alangu</button>
+                                </div>
+                            </div>
+                            <div class="inline-wiki-drawer" aria-live="polite"></div>
+                            <div class="ferman-actions">
+                                <button type="button" class="read-toggle-btn" onclick="toggleReadStatus(event, this)">☐ Okundu İşaretle</button>
+                                <div class="utility-btns">
+                                    <button type="button" class="util-btn" onclick="copyMasalText(event, this)">📋 Kopyala</button>
+                                    <button type="button" class="util-btn" onclick="window.print()">🖨️ Yazdır</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ferman-wood-roll-right"></div>
+                </article>
+
+                <!-- 2. MASAL -->
+                <article class="ferman-card" data-id="2" data-title="Zümrüdüanka Kuşu" data-category="diger">
+                    <div class="ferman-wood-roll-left"></div>
+                    <div class="ferman-inner">
+                        <div class="ferman-header" onclick="toggleFerman(this)">
+                            <div class="ferman-title-group">
+                                <button type="button" class="siluet-muhur-btn" title="Bu masalın silüet ve kelime analizini aç" aria-label="Zümrüdüanka Kuşu silüet analizini aç" onclick="openSiluetModal(event, '2')">
+                                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10c2 5 6 7 12 7-3 5-7 8-12 9 12-1 22-7 28-14-2 15-11 26-24 29 5 4 7 9 6 15-4-4-7-8-10-12-3 4-6 8-10 12-1-6 1-11 6-15C15 38 6 27 4 12c6 7 16 13 28 14-5-1-9-4-12-9 6 0 10-2 12-7z"/></svg>
+                                </button>
+                                <h3>II. Zümrüdüanka Kuşu</h3>
+                                <span class="badge">Sihirli Masallar</span>
+                            </div>
+                            <button type="button" class="seal-btn">📜 Masalı Oku</button>
+                        </div>
+                        <div class="ferman-body">
+                            <div class="preview-note">Önsöz: Karanlık kuyulardan sihirli kanatlarla yeryüzüne kaçış...</div>
+                            <div class="masal-full-text">Sihirli bir elmanın peşinden yeraltı diyarındaki karanlık kuyulara inen yiğit şehzade, hırslı vezir çocukları tarafından dipsiz kuyuya terk edilir. Karanlıkta çaresiz beklerken, devasa bir yılanın Zümrüdüanka kuşunun yavrularına tırmandığını fark edip yılanı kılıcıyla öldürür.
+
+Yuvasına dönen ulu Zümrüdüanka kuşu, yavrularını koruyan şehzadeye minnet duyar. Şehzadeyi kanatlarının arasına alarak yer üstüne, güneşin ışığına kavuşturur. İyilik karşılıksız kalmaz, şehzade adaletini tecelli ettirir.</div>
+                            <div class="source-box-wrap">
+                                <div class="source-text">📖 Kaynakça: Ignác Kúnos, Türk Masalları Derlemesi (Osmanlı Masal Kültürü)</div>
+                                <div class="source-api-actions">
+                                    <button type="button" class="wiki-inline-btn" onclick="openInlineWiki(event, this, 'Simurg', '2')">🌐 Devamı &amp; Wikipedia</button>
+                                    <button type="button" class="wiki-inline-btn secondary" onclick="openInlineWiki(event, this, 'Ignác Kúnos', '2')">👤 Ignác Kúnos</button>
+                                </div>
+                            </div>
+                            <div class="inline-wiki-drawer" aria-live="polite"></div>
+                            <div class="ferman-actions">
+                                <button type="button" class="read-toggle-btn" onclick="toggleReadStatus(event, this)">☐ Okundu İşaretle</button>
+                                <div class="utility-btns">
+                                    <button type="button" class="util-btn" onclick="copyMasalText(event, this)">📋 Kopyala</button>
+                                    <button type="button" class="util-btn" onclick="window.print()">🖨️ Yazdır</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ferman-wood-roll-right"></div>
+                </article>
+
+                <!-- 3. MASAL -->
+                <article class="ferman-card" data-id="3" data-title="Kırk Haramiler" data-category="halk">
+                    <div class="ferman-wood-roll-left"></div>
+                    <div class="ferman-inner">
+                        <div class="ferman-header" onclick="toggleFerman(this)">
+                            <div class="ferman-title-group">
+                                <button type="button" class="siluet-muhur-btn" title="Bu masalın silüet ve kelime analizini aç" aria-label="Kırk Haramiler silüet analizini aç" onclick="openSiluetModal(event, '3')">
+                                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M47 7l6 6-24 24c1 5-1 11-6 15-6 5-14 4-17-1s-1-12 5-16c4-3 10-4 14-2L47 7zm-26 34a4 4 0 100 8 4 4 0 000-8z"/></svg>
+                                </button>
+                                <h3>III. Kırk Haramiler</h3>
+                                <span class="badge">Halk Hikayeleri</span>
+                            </div>
+                            <button type="button" class="seal-btn">📜 Masalı Oku</button>
+                        </div>
+                        <div class="ferman-body">
+                            <div class="preview-note">Önsöz: Sihirli sözcükler ve gizli mağaranın hazineleri...</div>
+                            <div class="masal-full-text">Fakir oduncu Ali, ormanda gizlenen haramilerin dev bir kayaya <span class="masal-quote">"Açıl susam açıl!"</span> diyerek girdiğini görür. Haramiler gidince aynı sihirli kelimeyi söyleyip içeri girer ve sadece ailesine yetecek kadar altın alarak dürüstçe yaşar.
+
+Durumu fark eden hırslı kardeşi mağarada büyülü kelimeyi unutup haramilere yakalanır. Ali kıvrak zekası ve sadakati sayesinde kardeşini kurtarır, haramilerin kurduğu tüm tuzakları boşa çıkarır.</div>
+                            <div class="source-box-wrap">
+                                <div class="source-text">📖 Kaynakça: Eflatun Cem Güney, Açıl Sofram Açıl (Doğu ve Anadolu Masalları)</div>
+                                <div class="source-api-actions">
+                                    <button type="button" class="wiki-inline-btn" onclick="openInlineWiki(event, this, 'Ali Baba ve Kırk Haramiler', '3')">🌐 Devamı &amp; Wikipedia</button>
+                                    <button type="button" class="wiki-inline-btn secondary" onclick="openInlineWiki(event, this, 'Eflatun Cem Güney', '3')">👤 Eflatun Cem Güney</button>
+                                </div>
+                            </div>
+                            <div class="inline-wiki-drawer" aria-live="polite"></div>
+                            <div class="ferman-actions">
+                                <button type="button" class="read-toggle-btn" onclick="toggleReadStatus(event, this)">☐ Okundu İşaretle</button>
+                                <div class="utility-btns">
+                                    <button type="button" class="util-btn" onclick="copyMasalText(event, this)">📋 Kopyala</button>
+                                    <button type="button" class="util-btn" onclick="window.print()">🖨️ Yazdır</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ferman-wood-roll-right"></div>
+                </article>
+
+                <!-- 4. MASAL -->
+                <article class="ferman-card" data-id="4" data-title="Keloğlan ile Yılan" data-category="keloglan">
+                    <div class="ferman-wood-roll-left"></div>
+                    <div class="ferman-inner">
+                        <div class="ferman-header" onclick="toggleFerman(this)">
+                            <div class="ferman-title-group">
+                                <button type="button" class="siluet-muhur-btn" title="Bu masalın silüet ve kelime analizini aç" aria-label="Keloğlan ile Yılan silüet analizini aç" onclick="openSiluetModal(event, '4')">
+                                    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="19" r="10"/><path d="M16 54c0-10 7-18 16-18s16 8 16 18H16z"/><path d="M22 14c3-5 17-5 20 0l-2 4c-5-2-11-2-16 0l-2-4z" opacity="0.75"/></svg>
+                                </button>
+                                <h3>IV. Keloğlan ile Yılan</h3>
+                                <span class="badge">Keloğlan Masalları</span>
+                            </div>
+                            <button type="button" class="seal-btn">📜 Masalı Oku</button>
+                        </div>
+                        <div class="ferman-body">
+                            <div class="preview-note">Önsöz: Doğaya yapılan iyiliğin karşılığını bulduğu an...</div>
+                            <div class="masal-full-text">Ormanda odun toplayan Keloğlan, ağır bir kayanın altında can çekişen ak bir yılanla karşılaşır. Merhametine yenik düşüp elleri kanayana kadar kayayı kaldırıp yılanı kurtarır. Yılan, Yılanlar Padişahı'nın oğlu çıkar.
+
+Yılan, Keloğlan'a tüm hayvanların dilini anlama yeteneği veren sihirli bir mühür taşı hediye eder. Kuşların ve doğanın fısıltılarını dinleyen Keloğlan hazineleri bulur, fakirlere yardım ederek diyarın en sevilen yiğidi olur.</div>
+                            <div class="source-box-wrap">
+                                <div class="source-text">📖 Kaynakça: Pertev Naili Boratav, Zaman Zaman İçinde (Türk Halk Edebiyatı Dizisi)</div>
+                                <div class="source-api-actions">
+                                    <button type="button" class="wiki-inline-btn" onclick="openInlineWiki(event, this, 'Keloğlan', '4')">🌐 Devamı &amp; Wikipedia</button>
+                                    <button type="button" class="wiki-inline-btn secondary" onclick="openInlineWiki(event, this, 'Pertev Naili Boratav', '4')">👤 Pertev Naili Boratav</button>
+                                </div>
+                            </div>
+                            <div class="inline-wiki-drawer" aria-live="polite"></div>
+                            <div class="ferman-actions">
+                                <button type="button" class="read-toggle-btn" onclick="toggleReadStatus(event, this)">☐ Okundu İşaretle</button>
+                                <div class="utility-btns">
+                                    <button type="button" class="util-btn" onclick="copyMasalText(event, this)">📋 Kopyala</button>
+                                    <button type="button" class="util-btn" onclick="window.print()">🖨️ Yazdır</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ferman-wood-roll-right"></div>
+                </article>
+
+                <!-- 5. MASAL -->
+                <article class="ferman-card" data-id="5" data-title="Üç Turunçlar" data-category="diger">
+                    <div class="ferman-wood-roll-left"></div>
+                    <div class="ferman-inner">
+                        <div class="ferman-header" onclick="toggleFerman(this)">
+                            <div class="ferman-title-group">
+                                <button type="button" class="siluet-muhur-btn" title="Bu masalın silüet ve kelime analizini aç" aria-label="Üç Turunçlar silüet analizini aç" onclick="openSiluetModal(event, '5')">
+                                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10c2 5 6 7 12 7-3 5-7 8-12 9 12-1 22-7 28-14-2 15-11 26-24 29 5 4 7 9 6 15-4-4-7-8-10-12-3 4-6 8-10 12-1-6 1-11 6-15C15 38 6 27 4 12c6 7 16 13 28 14-5-1-9-4-12-9 6 0 10-2 12-7z"/></svg>
+                                </button>
+                                <h3>V. Üç Turunçlar</h3>
+                                <span class="badge">Sihirli Masallar</span>
+                            </div>
+                            <button type="button" class="seal-btn">📜 Masalı Oku</button>
+                        </div>
+                        <div class="ferman-body">
+                            <div class="preview-note">Önsöz: Büyülü turunçların içinden çıkan saklı güzeller...</div>
+                            <div class="masal-full-text">Rüyasındaki periyi arayan şehzade, Kaf Dağı'nın ardındaki sihirli bahçeden üç büyülü turunç koparır. Dönüş yolunda sabırsızlıkla ilk iki turunçu keser ancak içinden çıkan periler su bulamadıkları için oracıkta kaybolur.
+
+Son turunçu pınar başında açıp periye mataradaki suyu veren şehzade ona kavuşur. Kıskanç tuzakları ve büyüleri aşarak sevgilisiyle sarayda kırk gün kırk gece düğün yaparlar.</div>
+                            <div class="source-box-wrap">
+                                <div class="source-text">📖 Kaynakça: Naki Tezel, Türk Masalları (Kültür Bakanlığı Yayınları)</div>
+                                <div class="source-api-actions">
+                                    <button type="button" class="wiki-inline-btn" onclick="openInlineWiki(event, this, 'Kaf Dağı', '5')">🌐 Kaf Dağı &amp; Wikipedia</button>
+                                    <button type="button" class="wiki-inline-btn secondary" onclick="openInlineWiki(event, this, 'Naki Tezel', '5')">👤 Naki Tezel</button>
+                                </div>
+                            </div>
+                            <div class="inline-wiki-drawer" aria-live="polite"></div>
+                            <div class="ferman-actions">
+                                <button type="button" class="read-toggle-btn" onclick="toggleReadStatus(event, this)">☐ Okundu İşaretle</button>
+                                <div class="utility-btns">
+                                    <button type="button" class="util-btn" onclick="copyMasalText(event, this)">📋 Kopyala</button>
+                                    <button type="button" class="util-btn" onclick="window.print()">🖨️ Yazdır</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ferman-wood-roll-right"></div>
+                </article>
+
+                <!-- 6. MASAL -->
+                <article class="ferman-card" data-id="6" data-title="Tahir ile Zühre" data-category="halk">
+                    <div class="ferman-wood-roll-left"></div>
+                    <div class="ferman-inner">
+                        <div class="ferman-header" onclick="toggleFerman(this)">
+                            <div class="ferman-title-group">
+                                <button type="button" class="siluet-muhur-btn" title="Bu masalın silüet ve kelime analizini aç" aria-label="Tahir ile Zühre silüet analizini aç" onclick="openSiluetModal(event, '6')">
+                                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M47 7l6 6-24 24c1 5-1 11-6 15-6 5-14 4-17-1s-1-12 5-16c4-3 10-4 14-2L47 7zm-26 34a4 4 0 100 8 4 4 0 000-8z"/></svg>
+                                </button>
+                                <h3>VI. Tahir ile Zühre</h3>
+                                <span class="badge">Halk Hikayeleri</span>
+                            </div>
+                            <button type="button" class="seal-btn">📜 Masalı Oku</button>
+                        </div>
+                        <div class="ferman-body">
+                            <div class="preview-note">Önsöz: Ayrılıkların ve engellerin gölgesinde ölümsüz aşk...</div>
+                            <div class="masal-full-text">Vezir oğlu Tahir ile Padişah kızı Zühre çocukluktan itibaren sevdalanıp birbirlerine bağlanırlar. Ancak zalim padişah fitnecilerin sözüyle sevdalıları ayırıp Tahir'i zindanlara ve diyar diyar sürgüne gönderir.
+
+Tahir'in bağlamasıyla söylediği türküler ve duyduğu sadakat ne zindanlarda ne uzak yollarda söner. İki sevdalının engellere karşı direnişi Türk kültüründe ölümsüz aşkın sembolü olur.</div>
+                            <div class="source-box-wrap">
+                                <div class="source-text">📖 Kaynakça: Umay Günay, Elazığ Masalları</div>
+                                <div class="source-api-actions">
+                                    <button type="button" class="wiki-inline-btn" onclick="openInlineWiki(event, this, 'Tahir ile Zühre', '6')">🌐 Devamı &amp; Wikipedia</button>
+                                    <button type="button" class="wiki-inline-btn secondary" onclick="openInlineWiki(event, this, 'Halk hikâyesi', '6')">📚 Halk Hikâyesi Türü</button>
+                                </div>
+                            </div>
+                            <div class="inline-wiki-drawer" aria-live="polite"></div>
+                            <div class="ferman-actions">
+                                <button type="button" class="read-toggle-btn" onclick="toggleReadStatus(event, this)">☐ Okundu İşaretle</button>
+                                <div class="utility-btns">
+                                    <button type="button" class="util-btn" onclick="copyMasalText(event, this)">📋 Kopyala</button>
+                                    <button type="button" class="util-btn" onclick="window.print()">🖨️ Yazdır</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ferman-wood-roll-right"></div>
+                </article>
+
+                <!-- 7. MASAL -->
+                <article class="ferman-card" data-id="7" data-title="Altın Saçlı Kız" data-category="diger">
+                    <div class="ferman-wood-roll-left"></div>
+                    <div class="ferman-inner">
+                        <div class="ferman-header" onclick="toggleFerman(this)">
+                            <div class="ferman-title-group">
+                                <button type="button" class="siluet-muhur-btn" title="Bu masalın silüet ve kelime analizini aç" aria-label="Altın Saçlı Kız silüet analizini aç" onclick="openSiluetModal(event, '7')">
+                                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10c2 5 6 7 12 7-3 5-7 8-12 9 12-1 22-7 28-14-2 15-11 26-24 29 5 4 7 9 6 15-4-4-7-8-10-12-3 4-6 8-10 12-1-6 1-11 6-15C15 38 6 27 4 12c6 7 16 13 28 14-5-1-9-4-12-9 6 0 10-2 12-7z"/></svg>
+                                </button>
+                                <h3>VII. Altın Saçlı Kız</h3>
+                                <span class="badge">Sihirli Masallar</span>
+                            </div>
+                            <button type="button" class="seal-btn">📜 Masalı Oku</button>
+                        </div>
+                        <div class="ferman-body">
+                            <div class="preview-note">Önsöz: Güneşten parlayan saçlar ve maceralı bir diyar...</div>
+                            <div class="masal-full-text">Güneş ışığı gibi sırma saçlara sahip yardımsever kız, sihirli bülbülün peşinden giderek devler ülkesine varır. Yolda karşılaştığı ak saçlı nineye ekmeğini böler, aç kurtları doyurur.
+
+Ninenin verdiği sihirli tarak ve ayna sayesinde arkasından gelen devlerin takibinden kurtulup köyüne döner. Saçlarının parıltısı ve kalbinin iyiliğiyle diyarına bereket getirir.</div>
+                            <div class="source-box-wrap">
+                                <div class="source-text">📖 Kaynakça: Saim Sakaoğlu, Gümüşhane ve Bayburt Masalları</div>
+                                <div class="source-api-actions">
+                                    <button type="button" class="wiki-inline-btn" onclick="openInlineWiki(event, this, 'Türk masalları', '7')">🌐 Devamı &amp; Wikipedia</button>
+                                    <button type="button" class="wiki-inline-btn secondary" onclick="openInlineWiki(event, this, 'Saim Sakaoğlu', '7')">👤 Saim Sakaoğlu</button>
+                                </div>
+                            </div>
+                            <div class="inline-wiki-drawer" aria-live="polite"></div>
+                            <div class="ferman-actions">
+                                <button type="button" class="read-toggle-btn" onclick="toggleReadStatus(event, this)">☐ Okundu İşaretle</button>
+                                <div class="utility-btns">
+                                    <button type="button" class="util-btn" onclick="copyMasalText(event, this)">📋 Kopyala</button>
+                                    <button type="button" class="util-btn" onclick="window.print()">🖨️ Yazdır</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ferman-wood-roll-right"></div>
+                </article>
+
+                <!-- 8. MASAL -->
+                <article class="ferman-card" data-id="8" data-title="Köroğlu" data-category="halk">
+                    <div class="ferman-wood-roll-left"></div>
+                    <div class="ferman-inner">
+                        <div class="ferman-header" onclick="toggleFerman(this)">
+                            <div class="ferman-title-group">
+                                <button type="button" class="siluet-muhur-btn" title="Bu masalın silüet ve kelime analizini aç" aria-label="Köroğlu silüet analizini aç" onclick="openSiluetModal(event, '8')">
+                                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M47 7l6 6-24 24c1 5-1 11-6 15-6 5-14 4-17-1s-1-12 5-16c4-3 10-4 14-2L47 7zm-26 34a4 4 0 100 8 4 4 0 000-8z"/></svg>
+                                </button>
+                                <h3>VIII. Köroğlu</h3>
+                                <span class="badge">Halk Hikayeleri</span>
+                            </div>
+                            <button type="button" class="seal-btn">📜 Masalı Oku</button>
+                        </div>
+                        <div class="ferman-body">
+                            <div class="preview-note">Önsöz: Bolu Beyine karşı Çamlıbel'de yakılan adalet destanı...</div>
+                            <div class="masal-full-text">Zalim Bolu Beyi seyis Yusuf'un gözlerine mil çektirir. Oğlu Ali, babasının acısıyla Çamlıbel dağlarına çıkıp <span class="masal-quote">"Köroğlu"</span> adını alır ve Sakarya sularından çıkan Kırat'ı büyütür.
+
+Çamlıbel'i mesken tutan Köroğlu, sazı ve kılıcıyla zalim beylere karşı durur, mazlumlara kalkan olarak Türk dünyasında adalet tutkusunun en büyük kahramanı olur.</div>
+                            <div class="source-box-wrap">
+                                <div class="source-text">📖 Kaynakça: Pertev Naili Boratav, Köroğlu Destanı (Halk Edebiyatı Monografisi)</div>
+                                <div class="source-api-actions">
+                                    <button type="button" class="wiki-inline-btn" onclick="openInlineWiki(event, this, 'Köroğlu', '8')">🌐 Devamı &amp; Wikipedia</button>
+                                    <button type="button" class="wiki-inline-btn secondary" onclick="openInlineWiki(event, this, 'Pertev Naili Boratav', '8')">👤 Pertev Naili Boratav</button>
+                                </div>
+                            </div>
+                            <div class="inline-wiki-drawer" aria-live="polite"></div>
+                            <div class="ferman-actions">
+                                <button type="button" class="read-toggle-btn" onclick="toggleReadStatus(event, this)">☐ Okundu İşaretle</button>
+                                <div class="utility-btns">
+                                    <button type="button" class="util-btn" onclick="copyMasalText(event, this)">📋 Kopyala</button>
+                                    <button type="button" class="util-btn" onclick="window.print()">🖨️ Yazdır</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ferman-wood-roll-right"></div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SEKME 2: METİN ANALİZİ & FİGÜRLER -->
+        <section id="tab-analiz" class="tab-panel">
+            <div class="info-panel-card">
+                <h2>📊 Kapalı Silüet &amp; Kelime Bulutu</h2>
+                <p>Bir kategori seçip <strong>silüetin üzerine tıklayın</strong>; masallarda öne çıkan kavramları bulut görünümünde ve aşağıdaki grafikte keşfedin.</p>
+
+                <div class="morph-selector-bar" role="group" aria-label="Silüet kategorisi seç">
+                    <button type="button" class="morph-select-btn active" data-cat="keloglan" onclick="selectMorphCategory('keloglan')">🟢 Keloğlan Silüeti</button>
+                    <button type="button" class="morph-select-btn" data-cat="diger" onclick="selectMorphCategory('diger')">🔵 Sihirli Masallar</button>
+                    <button type="button" class="morph-select-btn" data-cat="halk" onclick="selectMorphCategory('halk')">🔴 Halk Hikayeleri</button>
+                </div>
+
+                <!-- İnteraktif Silüet -> Kelime Bulutu Sahnesi -->
+                <div id="analizMorphStage" class="morph-stage" data-cat="keloglan" role="button" tabindex="0" aria-expanded="false" aria-label="Kapalı silüeti aç ve kelime sıklıklarını göster" onclick="toggleMorphStage('analizMorphStage')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMorphStage('analizMorphStage');}"></div>
+
+                <!-- Altta Sütunsal Grafik -->
+                <h3 id="analizColChartTitle" class="chart-title">📊 En Sık Geçen Kelimeler</h3>
+                <div id="analizMorphColumnChart"></div>
+                <p class="chart-insight" id="analizInsight" aria-live="polite"></p>
+
+                <div class="nlp-grid" id="nlpCategoryCards"></div>
+            </div>
+
+            <!-- Derlem Görselleştirme Grafikleri (Görseller mevcutsa otomatik görüntülenir) -->
+            <div class="info-panel-card" id="colabChartsSection">
+                <h2>📈 Koleksiyon Grafikleri ve Tür Karşılaştırması</h2>
+                <p style="font-size:0.9rem; margin-top:0; color:var(--muted-text);">Sekiz masalın metni Google Colab'da Python ile analiz edildi. Grafikler ve yorumları aşağıda.</p>
+                <div class="colab-charts-grid" id="colabChartsGrid">
+                    <figure class="colab-chart-card">
+                        <img data-asset="analiz_kelime_sikligi.png" alt="Sekiz masalda en sık geçen 15 anlamlı kelimenin çubuk grafiği" onload="handleColabChartLoad(this)" onerror="handleColabChartError(this)">
+                        <figcaption>
+                            <strong>En Sık Geçen 15 Kelime</strong>
+                            <p class="chart-insight">Koleksiyonda en çok “Keloğlan” ve “yılan” geçiyor (8'er kez). “Padişah”, “sihirli” ve “şehzade” 6'şar kezle onları izliyor. Bu sıralama masalların kahramanlar, saray ve sihir etrafında kurulduğunu gösteriyor.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="colab-chart-card">
+                        <img data-asset="analiz_anahtar_kelimeler.png" alt="Sekiz masalın TF-IDF yöntemiyle bulunan anahtar kelimeleri" onload="handleColabChartLoad(this)" onerror="handleColabChartError(this)">
+                        <figcaption>
+                            <strong>Her Masalın Anahtar Kelimeleri</strong>
+                            <p class="chart-insight">Burada bir masalda sık, diğer masallarda az geçen kelimeler yüksek puan alıyor. “Harami”, “turunç”, “saç” ve “Tahir” kendi masallarının anahtarı oluyor. “Sihirli” ise 5 masalda ortak olduğu için geride kalıyor.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="colab-chart-card">
+                        <img data-asset="analiz_masal_karsilastirma.png" alt="Sekiz masalın uzunluğu ve üç türün kelime çeşitliliği" onload="handleColabChartLoad(this)" onerror="handleColabChartError(this)">
+                        <figcaption>
+                            <strong>Uzunluk ve Kelime Çeşitliliği</strong>
+                            <p class="chart-insight">Kelime çeşitliliği üç türde de birbirine yakın: Keloğlan masallarında %78, diğer iki türde %82. Keloğlan'da oranın biraz düşük olması, kahramanın adının sık tekrar edilmesiyle açıklanabilir.</p>
+                        </figcaption>
+                    </figure>
+                    <figure class="colab-chart-card">
+                        <img data-asset="analiz_benzerlik.png" alt="Masal çiftleri arasındaki kelime benzerliği tablosu" onload="handleColabChartLoad(this)" onerror="handleColabChartError(this)">
+                        <figcaption>
+                            <strong>Hangi Masallar Birbirine Benziyor?</strong>
+                            <p class="chart-insight">Kutu koyulaştıkça iki masalın ortak kelimeleri artıyor. En yakın çift iki Keloğlan masalı (0,20). Keloğlan ile Yılan, başka türden olan Zümrüdüanka Kuşu'na da benziyor (0,16), çünkü ikisinde de yılan ve kuş var.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <div class="info-panel-card">
+                <h2>📊 Masallar Arası Kelime Sayısı Karşılaştırması</h2>
+                <p style="font-size:0.9rem; margin-top:0; color:var(--muted-text);">Koleksiyondaki her masal metninin kelime uzunluğu ve anlatı türü rengi:</p>
+                <div id="taleComparisonBars"></div>
+                <p class="chart-insight" id="comparisonInsight"></p>
+            </div>
+        </section>
+
+        <!-- SEKME 3: FOLKLOR ANSİKLOPEDİSİ -->
+        <section id="tab-api" class="tab-panel">
+            <div class="info-panel-card">
+                <div class="api-top-row">
+                    <h2>🌐 Folklor Ansiklopedisi</h2>
+                    <button type="button" id="returnToTaleBtn" class="action-btn-small" style="display:none;" onclick="returnToLastTale()">← Masal Fermanına Dön</button>
+                </div>
+                <p>Masal derlemecileri ve geleneksel motifler hakkında güncel bilgi almak için hazır başlıklardan birine tıklayın veya kendi aramanızı yapın:</p>
+                <div class="api-search-row">
+                    <input type="text" id="wikiSearchInput" aria-label="Wikipedia'da ara" placeholder="Örn: Dede Korkut, Kaf Dağı, Nasreddin Hoca..." onkeydown="if(event.key==='Enter') searchWikiInput()">
+                    <button type="button" class="nav-tab-btn active" onclick="searchWikiInput()">Ara</button>
+                </div>
+                <div>
+                    <button type="button" class="preset-tag-btn" onclick="fetchWiki('Pertev Naili Boratav')">Pertev Naili Boratav</button>
+                    <button type="button" class="preset-tag-btn" onclick="fetchWiki('Eflatun Cem Güney')">Eflatun Cem Güney</button>
+                    <button type="button" class="preset-tag-btn" onclick="fetchWiki('Keloğlan')">Keloğlan</button>
+                    <button type="button" class="preset-tag-btn" onclick="fetchWiki('Köroğlu')">Köroğlu</button>
+                    <button type="button" class="preset-tag-btn" onclick="fetchWiki('Simurg')">Zümrüdüanka (Simurg)</button>
+                </div>
+                <div class="wiki-result-box">
+                    <img id="wikiThumb" class="wiki-thumb" alt="Wikipedia görseli" onerror="this.style.display='none'">
+                    <div class="wiki-text-col">
+                        <h3 id="wikiTitle" style="margin:0 0 0.4rem; font-family:'Cinzel',serif;">Bir başlık seçin...</h3>
+                        <p id="wikiExtract" style="margin:0; font-size:0.95rem;">Seçtiğiniz başlık hakkında güncel Türkçe Wikipedia özeti bu alanda görüntülenir.</p>
+                        <a id="wikiLink" class="wiki-link-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Wikipedia'da Aç →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SİLÜET ANALİZ PENCERESİ (MODAL) -->
+    <div id="siluetModal" class="siluet-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target === this) closeSiluetModal()">
+        <div class="siluet-modal-box">
+            <div class="siluet-modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-silhouette-badge" id="modalSvgBadge" aria-hidden="true"></div>
+                    <div>
+                        <h4 id="modalTitle">Silüet Kelime Analizi</h4>
+                        <small id="modalSubtitle" style="color:#EAEAEA;">Kaynak Masal</small>
+                    </div>
+                </div>
+                <button type="button" class="modal-close-btn" aria-label="Kapat" onclick="closeSiluetModal()">&times;</button>
+            </div>
+            <div class="siluet-modal-body">
+                <div class="modal-stat-grid">
+                    <div class="modal-stat-card">
+                        <span>Baskın Karakter / Kavram</span>
+                        <strong id="modalTopWord">-</strong>
+                    </div>
+                    <div class="modal-stat-card">
+                        <span>Masal Kelime Sayısı</span>
+                        <strong id="modalWordCount">0</strong>
+                    </div>
+                    <div class="modal-stat-card">
+                        <span>Kategorideki Sıklık</span>
+                        <strong id="modalCatFreq">0 kez</strong>
+                    </div>
+                </div>
+
+                <!-- Modal İçi Kapalı Silüet -> Etrafında Kelimeler -->
+                <div id="modalMorphStage" class="morph-stage modal-stage" data-cat="keloglan" role="button" tabindex="0" aria-expanded="false" aria-label="Modal silüetini aç ve kelime sıklıklarını göster" onclick="toggleMorphStage('modalMorphStage')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMorphStage('modalMorphStage');}"></div>
+
+                <h5 class="modal-section-title" id="modalTaleChartHeading">📜 Seçilen Masalda En Sık Geçen Kelimeler</h5>
+                <div id="modalTaleBars"></div>
+
+                <h5 class="modal-section-title" id="modalCatChartHeading">🎭 Kategoride Öne Çıkan Kelimeler</h5>
+                <div id="modalCatBars"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALT BİLGİ -->
+    <footer>
+        <p>Türk Masalları Kütüphanesi | Programlamaya Giriş Final Projesi</p>
+        <p class="footer-heritage-note">🏛️ UNESCO Somut Olmayan Kültürel Miras Anlayışıyla Hazırlanmıştır.</p>
+    </footer>
+
+    <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Sayfa başına dön" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+    <script>
+        /* =========================================================
+           GÖRSEL VARLIK YOLLARI (TEK KLASÖR VEYA GITHUB RAW URL)
+           ========================================================= */
+        const IMAGE_BASE_PATH = '';
+
+        const MORPH_ASSETS = {
+            keloglan: { figur: 'keloglan_figur.png', bulut: 'keloglan_bulut.png' },
+            diger: { figur: 'sihirli_figur.png', bulut: 'sihirli_bulut.png' },
+            halk: { figur: 'halk_figur.png', bulut: 'halk_bulut.png' }
+        };
+
+        function getAssetUrl(fileName) {
+            if (!fileName) return '';
+            if (!IMAGE_BASE_PATH) return fileName;
+            return IMAGE_BASE_PATH.replace(/\/+$/, '') + '/' + fileName.replace(/^\/+/, '');
+        }
+
+        /* PNG bulunamadığında devreye giren yedek SVG silüetler */
+        const SILUET_SVGS = {
+            keloglan: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="19" r="10"/><path d="M16 54c0-10 7-18 16-18s16 8 16 18H16z"/><path d="M22 14c3-5 17-5 20 0l-2 4c-5-2-11-2-16 0l-2-4z" opacity="0.75"/></svg>',
+            diger: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10c2 5 6 7 12 7-3 5-7 8-12 9 12-1 22-7 28-14-2 15-11 26-24 29 5 4 7 9 6 15-4-4-7-8-10-12-3 4-6 8-10 12-1-6 1-11 6-15C15 38 6 27 4 12c6 7 16 13 28 14-5-1-9-4-12-9 6 0 10-2 12-7z"/></svg>',
+            halk: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M47 7l6 6-24 24c1 5-1 11-6 15-6 5-14 4-17-1s-1-12 5-16c4-3 10-4 14-2L47 7zm-26 34a4 4 0 100 8 4 4 0 000-8z"/></svg>'
+        };
+
+        /* Silüetin etrafında çakışmadan açılan dengeli polar yerleşim (% koordinat) */
+        const ORBIT_SLOTS = [
+            { x: '50%', y: '13%' },
+            { x: '18%', y: '26%' },
+            { x: '82%', y: '26%' },
+            { x: '14%', y: '53%' },
+            { x: '86%', y: '53%' },
+            { x: '24%', y: '75%' },
+            { x: '76%', y: '75%' },
+            { x: '50%', y: '78%' }
+        ];
+
+        const CATEGORY_META = {
+            keloglan: { label: 'Keloğlan Masalları', color: '#2e8b57', titleColor: '#1b5233' },
+            diger: { label: 'Sihirli Masallar', color: '#008b8b', titleColor: '#004d4d' },
+            halk: { label: 'Halk Hikayeleri', color: '#8b0000', titleColor: '#5c0000' }
+        };
+
+        /* Türkçe bağlaç / dolgu kelimeleri (stop-words) */
+        const TR_STOP_WORDS = new Set([
+            've', 'bir', 'ile', 'için', 'bu', 'de', 'da', 'ne', 'ki', 'mi', 'mu', 'mı', 'mü',
+            'gibi', 'daha', 'çok', 'olarak', 'olan', 'kadar', 'ancak', 'hem', 'ya', 'ama',
+            'fakat', 'diye', 'diyerek', 'sonra', 'önce', 'her', 'tüm', 'bütün', 'sadece',
+            'içinde', 'içinden', 'altında', 'karşı', 'karşısında', 'peşinden', 'üzerine',
+            'ilk', 'iki', 'üç', 'onun', 'ona', 'onu', 'kendi', 'kendine', 'veya', 'ise',
+            'en', 'az', 'gün', 'gece', 'var', 'yok', 'olur', 'eder', 'ederek', 'alır',
+            'alarak', 'çıkar', 'çıkarır', 'bulur', 'olsa', 'ettiği', 'veren', 'gelen',
+            'fark', 'edip', 'tarafından', 'adını', 'aynı', 'kırk', 'oldu', 'olduğunu',
+            'olduğu', 'birer', 'dört', 'uzak', 'nın', 'nin', 'nun', 'nün', 'kıt', 'can',
+            'kişi', 'bilen', 'alan', 'duyar', 'tutar', 'kalır', 'sorduğu', 'olacaktır',
+            'sayesinde', 'edilir', 'eden', 'döner', 'varır', 'yolunda', 'yanından',
+            'durumu', 'kurulur', 'yaparlar', 'gider', 'gidince', 'girdiğini', 'söyleyip',
+            'koyup', 'çözer', 'yer'
+        ]);
+
+        const STORAGE_KEYS = {
+            theme: 'tmk_theme',
+            readIds: 'tmk_read_ids'
+        };
+
+        let readTaleIds = new Set();
+        let totalReadCount = 0;
+        let currentCategory = 'all';
+        let selectedMorphCategory = 'keloglan';
+        let lastOpenedTaleId = null;
+        let talesData = [];
+        let categoryStats = {};
+
+        /* Güvenli HTML kaçış yardımcı fonksiyonu */
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /* Türkçe metni kesme işareti eklerinden ve noktalama işaretlerinden arındırır */
+        function tokenizeTurkish(text) {
+            return String(text || '')
+                .toLocaleLowerCase('tr-TR')
+                .replace(/['’][a-zçğıöşü]+/g, '')
+                .replace(/[^a-zçğıöşü\s]/g, ' ')
+                .split(/\s+/)
+                .filter(word => word.length > 2);
+        }
+
+        /* Basit Türkçe kök/gövde birleştirici (benzer ekleri yakın gruplamak için) */
+        function normalizeKey(word) {
+            if (word.startsWith('keloğlan')) return 'keloğlan';
+            if (word.startsWith('padişah')) return 'padişah';
+            if (word.startsWith('bilmece')) return 'bilmece';
+            if (word.startsWith('şehzade')) return 'şehzade';
+            if (word.startsWith('zümrüdüanka')) return 'zümrüdüanka';
+            if (word.startsWith('harami')) return 'harami';
+            if (word.startsWith('yılan')) return 'yılan';
+            if (word.startsWith('turunç')) return 'turunç';
+            if (word.startsWith('sihir')) return 'sihirli';
+            if (word.startsWith('tahir')) return 'tahir';
+            if (word.startsWith('zühre')) return 'zühre';
+            if (word.startsWith('köroğlu')) return 'köroğlu';
+            if (word.startsWith('saray')) return 'saray';
+            if (word.startsWith('mağara')) return 'mağara';
+            if (word.startsWith('devler')) return 'dev';
+            if (word.startsWith('zindan')) return 'zindan';
+            if (word.startsWith('çamlıbel')) return 'çamlıbel';
+            if (word.startsWith('bağlama')) return 'bağlama';
+            if (word.startsWith('kuş')) return 'kuş';
+            if (word.startsWith('kaya')) return 'kaya';
+            if (word.startsWith('peri')) return 'peri';
+            if (word.startsWith('saç')) return 'saç';
+            if (word.startsWith('altın')) return 'altın';
+            return word;
+        }
+
+        /* Bir kelimenin (ekleri gruplanmış haliyle) verilen metinde kaç kez geçtiğini sayar */
+        function countWord(tokens, word) {
+            const key = normalizeKey(word.toLocaleLowerCase('tr-TR'));
+            return tokens.filter(tok => normalizeKey(tok) === key).length;
+        }
+
+        /* Grafik altı yorumları: sayılar metinden canlı hesaplanır */
+        function getCategoryInsight(cat) {
+            const n = word => countWord(categoryStats[cat].tokens, word);
+            const insights = {
+                keloglan: () => `Bu türde olaylar tek bir kahramanın çevresinde dönüyor: “Keloğlan” ${n('keloğlan')} kez geçiyor. Onu “yılan” (${n('yılan')}) ve “padişah” (${n('padişah')}) izliyor. “Bilmece” (${n('bilmece')}) sözcüğü, Keloğlan'ın güçle değil zekâsıyla kazandığını gösteriyor.`,
+                diger: () => `“Şehzade” ${n('şehzade')} kez geçerek başı çekiyor. Hemen ardından “sihirli” (${n('sihirli')}), “turunç” (${n('turunç')}), “saç” (${n('saç')}), “zümrüdüanka” (${n('zümrüdüanka')}) ve “peri” (${n('peri')}) geliyor. Bu masallarda olayı büyülü nesneler ve varlıklar ilerletiyor.`,
+                halk: () => `En sık geçen sözcük “harami” (${n('harami')}). Kahramanların adları da öne çıkıyor: “Tahir” ${n('tahir')}, “Köroğlu” ${n('köroğlu')} kez geçiyor. “Zalim” (${n('zalim')}) sözcüğü hem Tahir ile Zühre'de hem Köroğlu'nda var. İki hikaye de haksızlığa karşı direnmeyi anlatıyor.`
+            };
+            return insights[cat] ? insights[cat]() : '';
+        }
+
+        function getComparisonInsight() {
+            const sorted = [...talesData].sort((a, b) => b.wordCount - a.wordCount);
+            const longest = sorted[0];
+            const shortest = sorted[sorted.length - 1];
+            const avg = cat => Math.round(categoryStats[cat].totalWords / categoryStats[cat].taleCount);
+            return `En uzun metin “${longest.title}” (${longest.wordCount} kelime), en kısa metin “${shortest.title}” (${shortest.wordCount} kelime). Masal başına ortalama uzunluk Keloğlan masallarında ${avg('keloglan')}, sihirli masallarda ${avg('diger')}, halk hikayelerinde ${avg('halk')} kelime. Metinler kısa özetler olduğu için kelime sıklıkları kesin bir sonuç değil, bir eğilim gösterir.`;
+        }
+
+        function getTopWords(tokens, limit = 5) {
+            const counts = {};
+            tokens.forEach(tok => {
+                if (TR_STOP_WORDS.has(tok)) return;
+                const key = normalizeKey(tok);
+                if (TR_STOP_WORDS.has(key)) return;
+                counts[key] = (counts[key] || 0) + 1;
+            });
+            return Object.entries(counts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, limit)
+                .map(([word, count]) => ({
+                    word: word.charAt(0).toLocaleUpperCase('tr-TR') + word.slice(1),
+                    count
+                }));
+        }
+
+        /* Kategori ikon kapsayıcısına gerçek *_figur.png varsa yerleştirir, yoksa SVG korur */
+        function setIconAsset(containerEl, cat) {
+            if (!containerEl) return;
+            const assets = MORPH_ASSETS[cat];
+            if (!assets) return;
+
+            const oldImg = containerEl.querySelector('.muhur-png');
+            if (oldImg) oldImg.remove();
+            containerEl.classList.remove('has-png');
+
+            const svg = containerEl.querySelector('svg');
+            if (svg) svg.style.display = '';
+
+            const img = document.createElement('img');
+            img.className = 'muhur-png';
+            img.alt = '';
+            img.setAttribute('aria-hidden', 'true');
+            img.onload = function () {
+                containerEl.classList.add('has-png');
+                const currentSvg = containerEl.querySelector('svg');
+                if (currentSvg) currentSvg.style.display = 'none';
+            };
+            img.onerror = function () {
+                img.remove();
+            };
+            img.src = getAssetUrl(assets.figur);
+            containerEl.prepend(img);
+        }
+
+        /* Google Colab PNG grafiklerini tek IMAGE_BASE_PATH üzerinden yükle */
+        let colabChartMissingCount = 0;
+        let colabChartTotalCount = 0;
+
+        /* Derlem grafiklerini tek IMAGE_BASE_PATH üzerinden yükle (varsa göster) */
+        function initColabChartAssets() {
+            const section = document.getElementById('colabChartsSection');
+            const imgs = document.querySelectorAll('#colabChartsGrid img[data-asset]');
+            if (section) section.style.display = 'none';
+
+            imgs.forEach(img => {
+                const fileName = img.getAttribute('data-asset');
+                const srcUrl = getAssetUrl(fileName);
+                img.src = srcUrl;
+                if (img.complete && img.naturalWidth > 0) {
+                    handleColabChartLoad(img);
+                }
+            });
+        }
+
+        function handleColabChartLoad(imgEl) {
+            const section = document.getElementById('colabChartsSection');
+            const card = imgEl.closest('.colab-chart-card');
+            if (card) card.style.display = 'block';
+            if (section) section.style.display = 'block';
+        }
+
+        function handleColabChartError(imgEl) {
+            const card = imgEl.closest('.colab-chart-card');
+            if (card) card.style.display = 'none';
+        }
+
+        /* Tüm masal verilerini DOM üzerinden canlı analiz et */
+        function buildCorpusAnalytics() {
+            const cards = Array.from(document.querySelectorAll('.ferman-card'));
+            let totalWords = 0;
+
+            categoryStats = {
+                keloglan: { tokens: [], taleCount: 0, totalWords: 0 },
+                diger: { tokens: [], taleCount: 0, totalWords: 0 },
+                halk: { tokens: [], taleCount: 0, totalWords: 0 }
+            };
+
+            talesData = cards.map(card => {
+                const id = card.getAttribute('data-id');
+                const title = card.getAttribute('data-title');
+                const category = card.getAttribute('data-category');
+                const rawText = card.querySelector('.masal-full-text').innerText;
+                const tokens = tokenizeTurkish(title + ' ' + rawText);
+                const wordCount = rawText.trim().split(/\s+/).length;
+
+                totalWords += wordCount;
+                categoryStats[category].tokens.push(...tokens);
+                categoryStats[category].taleCount += 1;
+                categoryStats[category].totalWords += wordCount;
+
+                return {
+                    id,
+                    title,
+                    category,
+                    wordCount,
+                    topWords: getTopWords(tokens, 8)
+                };
+            });
+
+            Object.keys(categoryStats).forEach(cat => {
+                categoryStats[cat].topWords = getTopWords(categoryStats[cat].tokens, 8);
+            });
+
+            /* Sol üstteki yuvarlak analiz mühürlerine gerçek figür PNG'si varsa otomatik yükle */
+            cards.forEach(card => {
+                const cat = card.getAttribute('data-category');
+                const btn = card.querySelector('.siluet-muhur-btn');
+                if (btn && !btn.querySelector('.muhur-png')) {
+                    setIconAsset(btn, cat);
+                }
+            });
+
+            document.getElementById('totalWordStat').innerText = `📝 ${totalWords} Kelime`;
+            applySavedState();
+            initColabChartAssets();
+            renderAnalysisTab();
+        }
+
+        function updateMorphHint(stage) {
+            if (!stage) return;
+            const hint = stage.querySelector('.morph-hint-pill');
+            if (!hint) return;
+            const isRevealed = stage.classList.contains('revealed');
+            const hasPair = stage.classList.contains('has-figur-img') && stage.classList.contains('has-cloud-img');
+
+            if (hasPair) {
+                hint.textContent = isRevealed
+                    ? '↩ Kapalı silüete dön'
+                    : '🔍 Kelime bulutunu görmek için tıklayın';
+            } else {
+                hint.textContent = isRevealed
+                    ? '↩ Kapalı silüete dön'
+                    : '🔍 Kelime sıklıklarını görmek için tıklayın';
+            }
+        }
+
+        function handleMorphAssetLoad(imgEl, kind) {
+            const stage = imgEl.closest('.morph-stage');
+            if (!stage) return;
+            if (kind === 'figur') {
+                stage.classList.add('has-figur-img');
+            } else if (kind === 'bulut') {
+                stage.classList.add('has-cloud-img');
+            }
+            updateMorphHint(stage);
+        }
+
+        function handleMorphAssetError(imgEl) {
+            const stage = imgEl.closest('.morph-stage');
+            imgEl.remove();
+            if (stage) updateMorphHint(stage);
+        }
+
+        /* Silüet -> Kelime Bulutu sahnesini oluştur */
+        function renderMorphStage(stageId, category, words, titleLabel) {
+            const stage = document.getElementById(stageId);
+            if (!stage) return;
+
+            const assets = MORPH_ASSETS[category] || MORPH_ASSETS.keloglan;
+            const figurUrl = getAssetUrl(assets.figur);
+            const bulutUrl = getAssetUrl(assets.bulut);
+            const maxCount = (words[0] && words[0].count) ? words[0].count : 1;
+
+            stage.setAttribute('data-cat', category);
+            stage.setAttribute('aria-expanded', 'false');
+            stage.classList.remove('revealed', 'has-figur-img', 'has-cloud-img');
+
+            const orbitHtml = words.slice(0, ORBIT_SLOTS.length).map((item, idx) => {
+                const slot = ORBIT_SLOTS[idx];
+                const ratio = item.count / maxCount;
+                const fontRem = (0.76 + ratio * 0.42).toFixed(2);
+                const delayMs = idx * 45;
+                return `<span class="orbit-word" style="--tx:${slot.x}; --ty:${slot.y}; font-size:${fontRem}rem; transition-delay:${delayMs}ms;">${escapeHtml(item.word)}<small>${item.count}x</small></span>`;
+            }).join('');
+
+            stage.innerHTML = `
+                <div class="morph-pair-frame">
+                    <img class="morph-png-figur" src="${escapeHtml(figurUrl)}" alt="${escapeHtml(titleLabel)} kapalı silüeti" onload="handleMorphAssetLoad(this, 'figur')" onerror="handleMorphAssetError(this)">
+                    <img class="morph-png-bulut" src="${escapeHtml(bulutUrl)}" alt="${escapeHtml(titleLabel)} kelime bulutu" onload="handleMorphAssetLoad(this, 'bulut')" onerror="handleMorphAssetError(this)">
+                </div>
+                <div class="morph-figure-layer">
+                    <div class="morph-svg-fallback" aria-hidden="true">${SILUET_SVGS[category] || SILUET_SVGS.keloglan}</div>
+                </div>
+                <div class="cloud-orbit-layer" aria-hidden="true">${orbitHtml}</div>
+                <span class="morph-hint-pill">🔍 Kelime sıklıklarını görmek için tıklayın</span>
+            `;
+        }
+
+        function toggleMorphStage(stageId) {
+            const stage = document.getElementById(stageId);
+            if (!stage) return;
+            const isRevealed = stage.classList.toggle('revealed');
+            stage.setAttribute('aria-expanded', String(isRevealed));
+            updateMorphHint(stage);
+        }
+
+        function selectMorphCategory(cat) {
+            selectedMorphCategory = cat;
+            document.querySelectorAll('.morph-select-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-cat') === cat);
+            });
+            const meta = CATEGORY_META[cat];
+            const stat = categoryStats[cat];
+            if (!meta || !stat) return;
+
+            renderMorphStage('analizMorphStage', cat, stat.topWords, meta.label);
+            const chartTitle = document.getElementById('analizColChartTitle');
+            if (chartTitle) {
+                chartTitle.innerText = `📊 ${meta.label} — En Sık Geçen Kelimeler`;
+            }
+            const chartEl = document.getElementById('analizMorphColumnChart');
+            if (chartEl) {
+                chartEl.innerHTML = buildVerticalChartHtml(stat.topWords.slice(0, 7), cat, 'x', false);
+            }
+            const insightEl = document.getElementById('analizInsight');
+            if (insightEl) insightEl.textContent = getCategoryInsight(cat);
+        }
+
+        /* Dikey Sütunsal Grafik (Vertical Column Chart) oluşturucu */
+        function buildVerticalChartHtml(items, fallbackCat, unitSuffix = ' kez', compact = false) {
+            if (!items || !items.length) {
+                return '<p style="font-size:0.88rem; color:var(--muted-text);">Veri bulunamadı.</p>';
+            }
+            const maxVal = Math.max(...items.map(i => i.value !== undefined ? i.value : i.count), 1);
+            const barsHtml = items.map(item => {
+                const val = item.value !== undefined ? item.value : item.count;
+                const cat = item.category || fallbackCat;
+                const ratio = (val / maxVal).toFixed(4);
+                return `
+                    <div class="v-col" title="${escapeHtml(item.label || item.word)}: ${val}${unitSuffix}">
+                        <span class="v-col-count">${val}${unitSuffix}</span>
+                        <div class="v-col-bar ${cat}" style="height:calc((100% - 1.8rem) * ${ratio});"></div>
+                    </div>
+                `;
+            }).join('');
+
+            const labelsHtml = items.map(item => `
+                <div class="v-col-label">${escapeHtml(item.label || item.word)}</div>
+            `).join('');
+
+            return `
+                <div class="vertical-chart-wrap">
+                    <div class="vertical-chart ${compact ? 'compact' : ''}">${barsHtml}</div>
+                    <div class="v-col-labels">${labelsHtml}</div>
+                </div>
+            `;
+        }
+
+        /* Metin Analizi sekmesindeki kategori kartları ve karşılaştırma grafiği */
+        function renderAnalysisTab() {
+            selectMorphCategory(selectedMorphCategory);
+
+            const cardsContainer = document.getElementById('nlpCategoryCards');
+            cardsContainer.innerHTML = Object.keys(CATEGORY_META).map(cat => {
+                const meta = CATEGORY_META[cat];
+                const stat = categoryStats[cat];
+                const dominant = stat.topWords[0] ? `${stat.topWords[0].word} (${stat.topWords[0].count}x)` : '-';
+                const chips = stat.topWords.slice(0, 4).map(w => `<span class="word-chip">${escapeHtml(w.word)}: ${w.count}</span>`).join('');
+                return `
+                    <div class="nlp-cat-card" style="border-color:${meta.color};" onclick="selectMorphCategory('${cat}'); document.getElementById('analizMorphStage').scrollIntoView({behavior:'smooth', block:'center'});">
+                        <div class="nlp-cat-header">
+                            <div class="nlp-cat-icon" data-cat="${cat}" style="background:${meta.color};">${SILUET_SVGS[cat]}</div>
+                            <div>
+                                <h3 class="cat-text" data-cat="${cat}">${meta.label}</h3>
+                                <small style="color:var(--muted-text);">${stat.taleCount} masal • ${stat.totalWords} kelime</small>
+                            </div>
+                        </div>
+                        <div style="font-size:0.86rem;">En sık kavram: <strong>${escapeHtml(dominant)}</strong></div>
+                        <div class="tag-cloud">${chips}</div>
+                        <small class="cat-text" data-cat="${cat}" style="margin-top:auto; font-weight:700;">Yukarıdaki silüette göster ↑</small>
+                    </div>
+                `;
+            }).join('');
+
+            cardsContainer.querySelectorAll('.nlp-cat-icon[data-cat]').forEach(iconEl => {
+                setIconAsset(iconEl, iconEl.getAttribute('data-cat'));
+            });
+
+            const comparisonItems = talesData.map(t => ({
+                label: t.title,
+                value: t.wordCount,
+                category: t.category
+            }));
+            document.getElementById('taleComparisonBars').innerHTML = buildVerticalChartHtml(comparisonItems, 'diger', '', false);
+            document.getElementById('comparisonInsight').textContent = getComparisonInsight();
+        }
+
+        /* Tek bir masalın sol köşe silüetine basıldığında açılan modal */
+        function openSiluetModal(e, taleId) {
+            if (e) e.stopPropagation();
+            const tale = talesData.find(t => t.id === taleId);
+            if (!tale) return;
+
+            const catStat = categoryStats[tale.category];
+            const meta = CATEGORY_META[tale.category];
+            const topWord = tale.topWords[0] || { word: '-', count: 0 };
+
+            const modalBadge = document.getElementById('modalSvgBadge');
+            modalBadge.innerHTML = SILUET_SVGS[tale.category];
+            setIconAsset(modalBadge, tale.category);
+            document.getElementById('modalTitle').innerText = `${meta.label} — Silüet Analizi`;
+            document.getElementById('modalSubtitle').innerText = `Seçilen Ferman: ${tale.title}`;
+            document.getElementById('modalTopWord').innerText = topWord.word;
+            document.getElementById('modalWordCount').innerText = `${tale.wordCount} Kelime`;
+            document.getElementById('modalCatFreq').innerText = `${countWord(catStat.tokens, topWord.word)} kez`;
+
+            renderMorphStage('modalMorphStage', tale.category, tale.topWords, tale.title);
+
+            document.getElementById('modalTaleChartHeading').style.display = 'block';
+            document.getElementById('modalTaleChartHeading').innerText = `📜 "${tale.title}" — En Sık Geçen Kelimeler`;
+            document.getElementById('modalTaleBars').innerHTML = buildVerticalChartHtml(tale.topWords.slice(0, 6), tale.category, 'x', true);
+
+            document.getElementById('modalCatChartHeading').innerText = `🎭 ${meta.label} — Öne Çıkan Kelimeler`;
+            document.getElementById('modalCatBars').innerHTML = buildVerticalChartHtml(catStat.topWords.slice(0, 6), tale.category, 'x', true);
+
+            document.body.style.overflow = 'hidden';
+            document.getElementById('siluetModal').classList.add('show');
+        }
+
+        /* Kategori kartından açılan genel modal */
+        function openCategoryModal(category) {
+            const catStat = categoryStats[category];
+            const meta = CATEGORY_META[category];
+            if (!catStat) return;
+
+            const modalBadge = document.getElementById('modalSvgBadge');
+            modalBadge.innerHTML = SILUET_SVGS[category];
+            setIconAsset(modalBadge, category);
+            document.getElementById('modalTitle').innerText = `${meta.label} — Genel Analiz`;
+            document.getElementById('modalSubtitle').innerText = `${catStat.taleCount} masal metninin birleştirilmiş analizi`;
+            document.getElementById('modalTopWord').innerText = catStat.topWords[0] ? catStat.topWords[0].word : '-';
+            document.getElementById('modalWordCount').innerText = `${catStat.totalWords} Kelime`;
+            document.getElementById('modalCatFreq').innerText = `${catStat.topWords[0] ? catStat.topWords[0].count : 0} kez`;
+
+            renderMorphStage('modalMorphStage', category, catStat.topWords, meta.label);
+
+            document.getElementById('modalTaleChartHeading').style.display = 'none';
+            document.getElementById('modalTaleBars').innerHTML = '';
+
+            document.getElementById('modalCatChartHeading').innerText = '🎭 Kategoride En Sık Geçen Kelimeler';
+            document.getElementById('modalCatBars').innerHTML = buildVerticalChartHtml(catStat.topWords.slice(0, 6), category, 'x', true);
+
+            document.body.style.overflow = 'hidden';
+            document.getElementById('siluetModal').classList.add('show');
+        }
+
+        function closeSiluetModal() {
+            document.getElementById('siluetModal').classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeSiluetModal();
+        });
+
+        /* Ana sekmeler arasında geçiş (Fermanlar / Metin Analizi / Folklor Ansiklopedisi) */
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+            document.querySelectorAll('.main-nav-tabs .nav-tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            const targetPanel = document.getElementById('tab-' + tabId);
+            if (targetPanel) targetPanel.classList.add('active');
+            if (btnElement) btnElement.classList.add('active');
+        }
+
+        /* Kart durumuna göre okuma düğmesi etiketini eşitle */
+        function syncSealButtons() {
+            document.querySelectorAll('.ferman-card').forEach(card => {
+                const sealBtn = card.querySelector('.seal-btn');
+                if (!sealBtn) return;
+                sealBtn.innerText = card.classList.contains('open') ? '📕 Fermanı Kapat' : '📜 Masalı Oku';
+            });
+        }
+
+        /* Okunan masal sayısını ve ilerleme çizgisini güncelle */
+        function updateReadProgress() {
+            totalReadCount = readTaleIds.size;
+            const countEl = document.getElementById('readTalesCount');
+            const fillEl = document.getElementById('readProgressFill');
+            if (countEl) countEl.innerText = `📖 ${totalReadCount} / 8`;
+            if (fillEl) fillEl.style.width = `${Math.min(100, Math.round((totalReadCount / 8) * 100))}%`;
+        }
+
+        /* Kaydedilmiş tema ve okundu bilgilerini güvenli şekilde geri yükle */
+        function applySavedState() {
+            try {
+                const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+                const btn = document.getElementById('themeToggleBtn');
+                if (savedTheme === 'dark') {
+                    document.body.setAttribute('data-theme', 'dark');
+                    if (btn) btn.innerText = '☀️ Gündüz Çinisi';
+                }
+
+                const savedRead = JSON.parse(localStorage.getItem(STORAGE_KEYS.readIds) || '[]');
+                if (Array.isArray(savedRead)) {
+                    readTaleIds = new Set(savedRead.map(String));
+                    document.querySelectorAll('.ferman-card').forEach(card => {
+                        const id = card.getAttribute('data-id');
+                        const readBtn = card.querySelector('.read-toggle-btn');
+                        if (readTaleIds.has(id) && readBtn) {
+                            readBtn.classList.add('is-read');
+                            readBtn.innerHTML = '✓ Okundu';
+                        }
+                    });
+                }
+            } catch (err) {
+                readTaleIds = new Set();
+            }
+            updateReadProgress();
+            syncSealButtons();
+        }
+
+        function persistReadState() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.readIds, JSON.stringify(Array.from(readTaleIds)));
+            } catch (err) {
+                // Depolama erişimi kısıtlıysa sessizce devam et
+            }
+        }
+
+        function toggleFerman(headerElement) {
+            const card = headerElement.closest('.ferman-card');
+            card.classList.toggle('open');
+            syncSealButtons();
+        }
+
+        function openAllFermans() {
+            document.querySelectorAll('.ferman-card').forEach(card => {
+                if (card.style.display !== 'none') card.classList.add('open');
+            });
+            syncSealButtons();
+        }
+
+        function closeAllFermans() {
+            document.querySelectorAll('.ferman-card').forEach(card => card.classList.remove('open'));
+            syncSealButtons();
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('themeToggleBtn');
+            const nextTheme = body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', nextTheme);
+            btn.innerText = nextTheme === 'dark' ? '☀️ Gündüz Çinisi' : '🌙 Gece Çinisi';
+            try {
+                localStorage.setItem(STORAGE_KEYS.theme, nextTheme);
+            } catch (err) {
+                // Depolama erişimi kısıtlıysa sessizce devam et
+            }
+        }
+
+        function filterByCategory(category, btnElement) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const query = document.getElementById('searchInput').value.toLocaleLowerCase('tr-TR').trim();
+            const cards = document.querySelectorAll('.ferman-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const title = card.getAttribute('data-title').toLocaleLowerCase('tr-TR');
+                const bodyText = card.querySelector('.masal-full-text').innerText.toLocaleLowerCase('tr-TR');
+                const cardCat = card.getAttribute('data-category');
+                const matchesCategory = (currentCategory === 'all' || cardCat === currentCategory);
+                const matchesQuery = (!query || title.includes(query) || bodyText.includes(query));
+
+                if (matchesCategory && matchesQuery) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            document.getElementById('noResultsMsg').style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        function openRandomFerman() {
+            const fermanTabBtn = document.querySelector('.main-nav-tabs .nav-tab-btn');
+            if (fermanTabBtn) switchTab('fermanlar', fermanTabBtn);
+
+            /* Aktif arama veya kategori filtresini sıfırla */
+            currentCategory = 'all';
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) searchInput.value = '';
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-filter') === 'all');
+            });
+            document.getElementById('noResultsMsg').style.display = 'none';
+
+            const cards = Array.from(document.querySelectorAll('.ferman-card'));
+            cards.forEach(c => {
+                c.style.display = 'flex';
+                c.classList.remove('open');
+            });
+
+            const selectedCard = cards[Math.floor(Math.random() * cards.length)];
+            selectedCard.classList.add('open');
+            syncSealButtons();
+            selectedCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function toggleReadStatus(e, btnElement) {
+            if (e) e.stopPropagation();
+            const parentCard = btnElement.closest('.ferman-card');
+            const taleId = parentCard.getAttribute('data-id');
+
+            if (btnElement.classList.contains('is-read')) {
+                btnElement.classList.remove('is-read');
+                btnElement.innerHTML = '☐ Okundu İşaretle';
+                readTaleIds.delete(taleId);
+            } else {
+                btnElement.classList.add('is-read');
+                btnElement.innerHTML = '✓ Okundu';
+                readTaleIds.add(taleId);
+                setTimeout(() => {
+                    parentCard.classList.remove('open');
+                    syncSealButtons();
+                }, 450);
+            }
+            persistReadState();
+            updateReadProgress();
+        }
+
+        function fallbackCopyText(text, btnElement) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            const originalText = btnElement.innerText;
+            try {
+                document.execCommand('copy');
+                btnElement.innerText = '✓ Kopyalandı!';
+            } catch (err) {
+                btnElement.innerText = '⚠ Kopyalanamadı';
+            }
+            document.body.removeChild(textarea);
+            setTimeout(() => { btnElement.innerText = originalText; }, 1500);
+        }
+
+        function copyMasalText(e, btnElement) {
+            if (e) e.stopPropagation();
+            const text = btnElement.closest('.ferman-body').querySelector('.masal-full-text').innerText;
+            const originalText = btnElement.innerText;
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => {
+                    btnElement.innerText = '✓ Kopyalandı!';
+                    setTimeout(() => { btnElement.innerText = originalText; }, 1500);
+                }).catch(() => fallbackCopyText(text, btnElement));
+            } else {
+                fallbackCopyText(text, btnElement);
+            }
+        }
+
+        /* Sayfa aşağı kaydırıldığında 'Yukarı Çık' butonunu göster */
+        window.addEventListener('scroll', () => {
+            const topBtn = document.getElementById('scrollTopBtn');
+            if (!topBtn) return;
+            topBtn.classList.toggle('visible', window.scrollY > 300);
+        }, { passive: true });
+
+        /* =========================================================
+           CANLI TÜRKÇE WIKIPEDIA REST API v1 (SATIR İÇİ + TAM SEKME)
+           ========================================================= */
+        async function fetchWikiData(terim) {
+            const cleanTerm = terim.trim();
+            const directUrl = `https://tr.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(cleanTerm)}`;
+            const res = await fetch(directUrl);
+            if (res.ok) {
+                return await res.json();
+            }
+            /* Doğrudan başlık eşleşmezse MediaWiki arama API ile en yakın başlığı bul */
+            const searchUrl = `https://tr.wikipedia.org/w/api.php?action=query&list=search&origin=*&format=json&srlimit=1&srsearch=${encodeURIComponent(cleanTerm)}`;
+            const searchRes = await fetch(searchUrl);
+            if (!searchRes.ok) throw new Error('Arama başarısız');
+            const searchJson = await searchRes.json();
+            const hit = searchJson && searchJson.query && searchJson.query.search && searchJson.query.search[0];
+            if (!hit || !hit.title) throw new Error('Madde bulunamadı');
+
+            const hitRes = await fetch(`https://tr.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title)}`);
+            if (!hitRes.ok) throw new Error('Özet alınamadı');
+            const hitData = await hitRes.json();
+            hitData.nearestFor = cleanTerm;
+            return hitData;
+        }
+
+        /* Aranan başlıkta madde yoksa kullanıcıya en yakın sonucun gösterildiğini belirtir */
+        function nearestNote(data) {
+            return data.nearestFor ? `“${data.nearestFor}” başlıklı bir madde bulunamadı, en yakın sonuç gösteriliyor: ` : '';
+        }
+
+        async function openInlineWiki(e, btnEl, terim, taleId) {
+            if (e) e.stopPropagation();
+            const fermanBody = btnEl.closest('.ferman-body');
+            if (!fermanBody) return;
+            const drawer = fermanBody.querySelector('.inline-wiki-drawer');
+            if (!drawer) return;
+
+            /* Aynı terim zaten açıksa kapat */
+            if (drawer.classList.contains('open') && drawer.dataset.activeTerm === terim) {
+                drawer.classList.remove('open');
+                return;
+            }
+
+            drawer.dataset.activeTerm = terim;
+            drawer.classList.add('open');
+            drawer.innerHTML = `<div class="inline-wiki-head"><strong>🌐 ${escapeHtml(terim)} — Yükleniyor...</strong><button type="button" class="inline-wiki-close" aria-label="Özeti kapat" onclick="this.closest('.inline-wiki-drawer').classList.remove('open')">&times;</button></div><p style="margin:0; font-size:0.88rem;">Ansiklopedi özeti getiriliyor...</p>`;
+
+            try {
+                const data = await fetchWikiData(terim);
+                const pageTitle = data.title || terim;
+                const extract = nearestNote(data) + (data.extract || 'Bu başlık için kısa özet bulunamadı.');
+                const thumbHtml = (data.thumbnail && data.thumbnail.source)
+                    ? `<img src="${escapeHtml(data.thumbnail.source)}" alt="${escapeHtml(pageTitle)}" onerror="this.style.display='none'">`
+                    : '';
+                const wikiHref = (data.content_urls && data.content_urls.desktop && data.content_urls.desktop.page)
+                    ? data.content_urls.desktop.page
+                    : `https://tr.wikipedia.org/wiki/${encodeURIComponent(pageTitle)}`;
+
+                drawer.innerHTML = `
+                    <div class="inline-wiki-head">
+                        <strong>🌐 ${escapeHtml(pageTitle)} (Wikipedia Özeti)</strong>
+                        <button type="button" class="inline-wiki-close" aria-label="Özeti kapat" onclick="this.closest('.inline-wiki-drawer').classList.remove('open')">&times;</button>
+                    </div>
+                    <div class="inline-wiki-body">
+                        ${thumbHtml}
+                        <div style="flex:1; min-width:190px;">
+                            <p style="margin:0; font-size:0.88rem; line-height:1.55;">${escapeHtml(extract)}</p>
+                            <div class="inline-wiki-links">
+                                <a class="wiki-link-btn" style="margin-top:0;" href="${escapeHtml(wikiHref)}" target="_blank" rel="noopener noreferrer">Wikipedia'da Oku ↗</a>
+                                <button type="button" class="wiki-inline-btn secondary" data-term="${escapeHtml(pageTitle)}" data-tale-id="${escapeHtml(taleId)}" onclick="jumpToFullWiki(this.dataset.term, this.dataset.taleId)">Folklor Ansiklopedisinde Aç →</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } catch (err) {
+                drawer.innerHTML = `
+                    <div class="inline-wiki-head">
+                        <strong>⚠ Bilgi Alınamadı</strong>
+                        <button type="button" class="inline-wiki-close" aria-label="Özeti kapat" onclick="this.closest('.inline-wiki-drawer').classList.remove('open')">&times;</button>
+                    </div>
+                    <p style="margin:0; font-size:0.86rem;">"${escapeHtml(terim)}" için şu an Türkçe Wikipedia özetine ulaşılamadı. İnternet bağlantınızı kontrol edip tekrar deneyebilirsiniz.</p>
+                `;
+            }
+        }
+
+        function jumpToFullWiki(terim, taleId) {
+            lastOpenedTaleId = taleId;
+            const returnBtn = document.getElementById('returnToTaleBtn');
+            if (returnBtn) returnBtn.style.display = 'inline-block';
+
+            const apiTabBtn = document.querySelectorAll('.main-nav-tabs .nav-tab-btn')[2];
+            if (apiTabBtn) switchTab('api', apiTabBtn);
+
+            const input = document.getElementById('wikiSearchInput');
+            if (input) input.value = terim;
+            fetchWiki(terim);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function returnToLastTale() {
+            const fermanTabBtn = document.querySelectorAll('.main-nav-tabs .nav-tab-btn')[0];
+            if (fermanTabBtn) switchTab('fermanlar', fermanTabBtn);
+
+            if (lastOpenedTaleId) {
+                const target = document.querySelector(`.ferman-card[data-id="${lastOpenedTaleId}"]`);
+                if (target) {
+                    target.style.display = 'flex';
+                    target.classList.add('open');
+                    syncSealButtons();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        }
+
+        function searchWikiInput() {
+            const val = document.getElementById('wikiSearchInput').value.trim();
+            if (!val) return;
+            fetchWiki(val);
+        }
+
+        async function fetchWiki(terim) {
+            const titleEl = document.getElementById('wikiTitle');
+            const extractEl = document.getElementById('wikiExtract');
+            const thumbEl = document.getElementById('wikiThumb');
+            const linkEl = document.getElementById('wikiLink');
+
+            titleEl.innerText = 'Yükleniyor...';
+            extractEl.innerText = 'Ansiklopedi özeti getiriliyor...';
+            thumbEl.style.display = 'none';
+            linkEl.style.display = 'none';
+
+            try {
+                const data = await fetchWikiData(terim);
+
+                titleEl.innerText = data.title || terim;
+                extractEl.innerText = nearestNote(data) + (data.extract || 'Bu başlık için özet bulunamadı.');
+
+                if (data.thumbnail && data.thumbnail.source) {
+                    thumbEl.src = data.thumbnail.source;
+                    thumbEl.style.display = 'block';
+                }
+
+                if (data.content_urls && data.content_urls.desktop && data.content_urls.desktop.page) {
+                    linkEl.href = data.content_urls.desktop.page;
+                    linkEl.style.display = 'inline-block';
+                }
+            } catch (err) {
+                titleEl.innerText = 'Kayıt Bulunamadı veya Bağlantı Hatası';
+                extractEl.innerText = `"${terim}" için Türkçe Wikipedia özetine şu an ulaşılamıyor. Başka bir terim deneyebilir veya internet bağlantınızı kontrol edebilirsiniz.`;
+            }
+        }
+
+        /* Sayfa yüklendiğinde canlı metin analizini başlat */
+        if (document.readyState === 'loading') {
+            window.addEventListener('DOMContentLoaded', buildCorpusAnalytics);
+        } else {
+            buildCorpusAnalytics();
+        }
+    </script>
+
+</body>
+</html>
